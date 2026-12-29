@@ -1,752 +1,2317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gourang Baviskar — Pricing Analyst · Senior Data Analyst · BI Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<style>
-/* ══════════════════════════════════════════
-   DESIGN SYSTEM — Linux Terminal Premium
-══════════════════════════════════════════ */
-:root {
-  --bg:    #030805;
-  --bg2:   #060e07;
-  --surf:  #0b160c;
-  --surf2: #0f1d10;
-  --bd:    rgba(46,204,64,.09);
-  --bd2:   rgba(46,204,64,.20);
-  --bd3:   rgba(46,204,64,.35);
-  --g0:    #39ff5f;
-  --g1:    #2ecc40;
-  --g2:    #1a8a2a;
-  --g3:    #0d4f16;
-  --gg:    rgba(57,255,95,.10);
-  --amb:   #f5a623;
-  --amb2:  rgba(245,166,35,.10);
-  --cyn:   #00e5ff;
-  --text:  #cdebd0;
-  --muted: #3d6642;
-  --dim:   #1c2e1d;
-  --mono: 'JetBrains Mono', monospace;
-  --disp: 'Syne', sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--mono);background:var(--bg);color:var(--text);overflow-x:hidden}
-body::after{content:'';position:fixed;inset:0;z-index:9000;pointer-events:none;
-  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.02) 3px,rgba(0,0,0,.02) 4px)}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gourang Baviskar — Pricing Analyst · Senior Data Analyst · BI Engineer</title>
+  <meta name="description" content="Gourang Baviskar — Senior Data Analyst, Pricing Performance Specialist & BI Engineer with 5+ years across Belgium, UK, US & China. Creator of DAXgen & TableauIQ." />
 
-/* ── CURSOR: direct follow, no lerp, no jitter ── */
-#cdot{
-  position:fixed;width:10px;height:10px;background:var(--g0);border-radius:50%;
-  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
-  box-shadow:0 0 10px var(--g0),0 0 20px rgba(57,255,95,.35);
-  transition:width .12s,height .12s,background .12s;
-}
-#cdot.big{width:18px;height:18px;background:var(--g1)}
+  <!-- Condensed Poster Display + Crisp Sans + Monospace Stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 52px;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}
-nav.stuck{background:rgba(3,8,5,.93);backdrop-filter:blur(18px);border-color:var(--bd)}
-.nlogo{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--g0);letter-spacing:.08em;display:flex;align-items:center;gap:10px}
-.nlogo .ps1{color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:300}
-.nlinks{display:flex;gap:28px}
-.nlinks a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
-.nlinks a:hover{color:var(--g0)}
-.navail{display:flex;align-items:center;gap:8px;border:1px solid var(--bd2);padding:7px 16px;
-  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g1)}
-.pulse{width:6px;height:6px;border-radius:50%;background:var(--g0);box-shadow:0 0 6px var(--g0);
-  animation:pa 2s ease-in-out infinite}
-@keyframes pa{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+  <style>
+    /* =========================================================================
+       DYNAMIC SITUATION-ADAPTIVE COLOR SYSTEM
+       Automatically morphs --accent & --accent-rgb per section / situation!
+    ========================================================================= */
+    :root {
+      --bg: #07080a;
+      --bg-elev: #0e1015;
+      --bg-card: rgba(15, 17, 23, 0.82);
+      --ink: #f5f5f7;
+      --ink-sub: #c8cbd4;
+      --muted: #7b808f;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.20);
 
-/* ── HERO ── */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
-  padding:140px 52px 80px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;z-index:0;
-  background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:radial-gradient(ellipse 75% 80% at 15% 50%,black 20%,transparent 100%)}
-.hglow{position:absolute;width:480px;height:480px;z-index:0;
-  background:radial-gradient(circle,rgba(57,255,95,.055) 0%,transparent 70%);
-  top:50%;left:-60px;transform:translateY(-50%);animation:gb 6s ease-in-out infinite}
-@keyframes gb{0%,100%{opacity:.5}50%{opacity:1}}
-.hcont{position:relative;z-index:1;max-width:980px}
-.hprompt{font-size:12px;color:var(--muted);margin-bottom:22px;opacity:0;animation:fup .6s .05s ease forwards}
-.hprompt .c1{color:var(--g0)} .hprompt .c2{color:var(--amb)}
-.hname{font-family:var(--disp);font-weight:800;font-size:clamp(52px,9vw,114px);
-  line-height:.88;letter-spacing:-.04em;color:var(--text);opacity:0;animation:fup .7s .15s ease forwards}
-.hrole{font-family:var(--disp);font-weight:700;font-size:clamp(22px,3.5vw,48px);
-  line-height:1;letter-spacing:-.02em;color:var(--g1);margin-top:10px;opacity:0;animation:fup .7s .25s ease forwards}
-.hsub{max-width:570px;margin-top:28px;font-size:13px;line-height:1.95;color:var(--muted);
-  opacity:0;animation:fup .7s .35s ease forwards}
-.hsub .hi{color:var(--text)} .hsub .num{color:var(--g0);font-weight:500}
-.hrecruit{margin-top:14px;font-size:12px;color:var(--amb);opacity:0;animation:fup .7s .42s ease forwards}
-.hrecruit::before{content:'# ';color:var(--dim)}
-.hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;opacity:0;animation:fup .7s .5s ease forwards}
-.btn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  text-decoration:none;border:none;cursor:pointer;padding:13px 26px;
-  display:inline-flex;align-items:center;gap:8px;transition:all .22s ease}
-.btn-g{background:var(--g1);color:var(--bg);box-shadow:0 0 18px rgba(46,204,64,.25)}
-.btn-g:hover{background:var(--g0);box-shadow:0 0 28px rgba(57,255,95,.4);transform:translateY(-1px)}
-.btn-amb{background:transparent;border:1px solid var(--amb);color:var(--amb)}
-.btn-amb:hover{background:var(--amb2);transform:translateY(-1px)}
-.btn-ghost{background:transparent;border:1px solid var(--bd2);color:var(--muted)}
-.btn-ghost:hover{border-color:var(--g2);color:var(--g1);transform:translateY(-1px)}
-.hstats{display:flex;flex-wrap:wrap;gap:0;margin-top:60px;padding-top:36px;
-  border-top:1px solid var(--bd);opacity:0;animation:fup .7s .6s ease forwards}
-.hstat{padding:18px 40px 18px 0;margin-right:40px;border-right:1px solid var(--bd)}
-.hstat:last-child{border-right:none}
-.sv{font-family:var(--disp);font-size:40px;font-weight:800;color:var(--g0);line-height:1;
-  text-shadow:0 0 20px rgba(57,255,95,.25)}
-.sk{font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:5px}
-@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+      --accent: #ff4d1c;
+      --accent-rgb: 255, 77, 28;
+      --accent-ink: #09090b;
+      --sel-blue: #3b82f6;
+    }
 
-/* ── TICKER ── */
-.ticker{overflow:hidden;padding:13px 0;background:var(--surf);
-  border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
-.ticker-t{display:flex;gap:44px;white-space:nowrap;animation:tick 24s linear infinite}
-.ticker-t:hover{animation-play-state:paused}
-.ti{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
-.ti .sep{color:var(--g2)}
-@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    body[data-surface="daylight"] {
+      --bg: #f4f3ef;
+      --bg-elev: #eae8e1;
+      --bg-card: rgba(255, 255, 255, 0.90);
+      --ink: #0c0d10;
+      --ink-sub: #2c303a;
+      --muted: #626775;
+      --line: rgba(12, 13, 16, 0.12);
+      --line-strong: rgba(12, 13, 16, 0.24);
+      --accent-ink: #ffffff;
+    }
 
-/* ── SECTION BASE ── */
-section{padding:96px 52px}
-.si{max-width:1100px;margin:0 auto}
-.slabel{display:flex;align-items:center;gap:10px;margin-bottom:14px;
-  font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--g2)}
-.slabel::before{content:'';width:18px;height:1px;background:var(--g2)}
-.stitle{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.5vw,56px);
-  letter-spacing:-.03em;line-height:1.0;margin-bottom:52px}
-.stitle .acc{color:var(--g0)} .stitle .dim{color:var(--muted)} .stitle .amb{color:var(--amb)}
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ── DAXGEN ── */
-.dax-wrap{border:1px solid var(--bd2);background:var(--surf);position:relative;overflow:hidden}
-.dax-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--g0),var(--g1),transparent)}
-.dax-grid{display:grid;grid-template-columns:1fr 1fr}
-.dax-left{padding:48px 44px;border-right:1px solid var(--bd)}
-.dax-right{display:flex;flex-direction:column}
-.pbadge{display:inline-flex;align-items:center;gap:7px;margin-bottom:20px;
-  padding:5px 12px;border:1px solid var(--bd2);background:rgba(57,255,95,.06);
-  font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--g0)}
-.pbadge .ld{width:5px;height:5px;border-radius:50%;background:var(--g0);box-shadow:0 0 6px var(--g0);animation:pa 2s infinite}
-.dax-hl{font-family:var(--disp);font-weight:800;font-size:clamp(34px,4vw,58px);
-  letter-spacing:-.04em;line-height:.92;margin-bottom:18px}
-.dax-hl .a{color:var(--g0)}
-.dax-desc{font-size:12px;line-height:1.9;color:var(--muted);margin-bottom:24px}
-.dax-desc .hi{color:var(--text)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:28px}
-.chip{padding:3px 9px;border:1px solid var(--bd);font-size:9px;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--muted);transition:all .2s}
-.chip:hover{border-color:var(--g2);color:var(--g1)}
-.term{flex:1;display:flex;flex-direction:column;border-bottom:1px solid var(--bd)}
-.tbar{padding:9px 14px;background:var(--surf2);border-bottom:1px solid var(--bd);
-  display:flex;align-items:center;gap:7px}
-.td{width:10px;height:10px;border-radius:50%}
-.td.r{background:#ff5f57}.td.y{background:#febc2e}.td.g{background:var(--g1)}
-.ttitle{font-size:10px;color:var(--muted);margin-left:5px}
-.tbody{flex:1;padding:20px;font-size:12px;line-height:1.8;background:#020602;min-height:220px}
-.tl{margin-bottom:2px}
-.ps1{color:var(--g0)}.cmd{color:var(--text)}.cmt{color:var(--muted);font-style:italic;font-size:11px}
-.kw{color:var(--amb)}.fn{color:var(--cyn)}.out{color:var(--g1)}
-.cur{display:inline-block;width:7px;height:13px;background:var(--g0);vertical-align:middle;
-  animation:bl 1.1s step-end infinite}
-@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
-.pipe{padding:24px 28px;background:var(--bg2)}
-.pipe-hdr{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-  margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.pipe-hdr::after{content:'';flex:1;height:1px;background:var(--bd)}
-.arow{display:flex;margin-bottom:2px}
-.anum{width:28px;font-size:10px;color:var(--g2);font-weight:700;display:flex;align-items:center;
-  justify-content:center;border-right:1px solid var(--bd);flex-shrink:0}
-.abody{flex:1;padding:9px 13px;background:var(--surf2);display:flex;
-  justify-content:space-between;align-items:center;transition:background .2s}
-.arow:hover .abody{background:var(--surf)}
-.an{font-size:12px;color:var(--text)}.ar{font-size:10px;color:var(--muted)}
-.pipe-out{margin-top:10px;padding:11px 13px;background:rgba(57,255,95,.07);
-  border:1px solid var(--bd2);font-size:11px;color:var(--g1);display:flex;align-items:center;gap:9px}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* ── PRODUCTS ── */
-.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.pcard{background:var(--surf);border:1px solid var(--bd);padding:40px 36px;
-  position:relative;overflow:hidden;transition:background .3s,border-color .3s}
-.pcard:hover{background:var(--surf2);border-color:var(--bd2)}
-.pcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
-  transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.pcard.green::after{background:linear-gradient(90deg,var(--g0),transparent)}
-.pcard.amber::after{background:linear-gradient(90deg,var(--amb),transparent)}
-.pcard:hover::after{transform:scaleX(1)}
-.picon{font-size:30px;margin-bottom:18px}
-.pname{font-family:var(--disp);font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
-.pname .ga{color:var(--g0)}.pname .aa{color:var(--amb)}
-.psub{font-size:10px;letter-spacing:.08em;margin-bottom:14px}
-.psub.g{color:var(--g1)}.psub.a{color:var(--amb)}
-.pdesc{font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:22px}
-.plink{font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
-  display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid;padding-bottom:2px;transition:gap .2s}
-.plink.g{color:var(--g0);border-color:var(--bd2)}
-.plink.a{color:var(--amb);border-color:rgba(245,166,35,.2)}
-.plink:hover{gap:12px}
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.68;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
 
-/* ── EXPERIENCE ── */
-.exp-list{display:flex;flex-direction:column;gap:2px}
-.ecard{background:var(--surf);border:1px solid var(--bd);padding:38px 44px;
-  position:relative;overflow:hidden;transition:background .3s,border-color .3s}
-.ecard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:var(--g0);box-shadow:0 0 10px var(--g0);
-  transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.ecard:hover{background:var(--surf2);border-color:var(--bd2)}
-.ecard:hover::before{transform:scaleY(1)}
-.ehead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
-.erole{font-family:var(--disp);font-size:21px;font-weight:700;margin-bottom:4px}
-.eco{font-size:10px;letter-spacing:.1em;color:var(--g1);text-transform:uppercase}
-.eperiod{font-size:10px;color:var(--muted);text-align:right;line-height:1.8}
-.ecurr{display:inline-block;margin-top:6px;padding:2px 8px;
-  border:1px solid rgba(57,255,95,.3);background:rgba(57,255,95,.06);
-  font-size:9px;color:var(--g0);letter-spacing:.1em;text-transform:uppercase}
-.eul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.eul li{font-size:12px;color:var(--muted);padding-left:20px;position:relative;line-height:1.75}
-.eul li::before{content:'▸';position:absolute;left:0;color:var(--g1)}
-.eul li .hi{color:var(--text)}.eul li .num{color:var(--g0);font-weight:500}
-.etags{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px;padding-top:16px;border-top:1px solid var(--bd)}
-.etag{padding:3px 8px;border:1px solid var(--dim);font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(650px circle at 78% 22%, rgba(var(--accent-rgb), 0.085), transparent 65%),
+        radial-gradient(550px circle at 15% 75%, rgba(var(--accent-rgb), 0.055), transparent 65%);
+      transition: background 0.7s ease;
+    }
 
-/* ── SKILLS ── */
-.sk-section{background:var(--surf);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
-.sk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd)}
-.skb{background:var(--surf2);padding:26px 20px;transition:background .25s}
-.skb:hover{background:var(--bg2)}
-.skico{font-size:20px;margin-bottom:11px}
-.skname{font-family:var(--disp);font-size:13px;font-weight:700;margin-bottom:9px}
-.skitems{display:flex;flex-direction:column;gap:5px}
-.skitems span{font-size:10px;color:var(--muted)}
-.skbar{height:2px;background:var(--dim);margin-top:12px;overflow:hidden}
-.skfill{height:100%;background:linear-gradient(90deg,var(--g0),var(--g1));box-shadow:0 0 6px var(--g0);
-  width:0;transition:width 1.3s cubic-bezier(.16,1,.3,1)}
-.skfill.go{width:var(--w)}
+    .f-poster {
+      font-family: 'Anton', 'Oswald', Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      font-weight: 400;
+    }
+    .f-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-/* ── PROJECTS ── */
-.pj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.pjcard{background:var(--surf);border:1px solid var(--bd);padding:34px 28px;
-  position:relative;overflow:hidden;transition:background .3s}
-.pjcard:hover{background:var(--surf2)}
-.pjcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:var(--g0);box-shadow:0 0 8px var(--g0);
-  transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.pjcard:hover::before{transform:scaleX(1)}
-.pjn{font-family:var(--disp);font-size:52px;font-weight:800;color:var(--dim);line-height:1;margin-bottom:14px}
-.pjname{font-family:var(--disp);font-size:17px;font-weight:700;margin-bottom:9px}
-.pjdesc{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:14px}
-.pjtags{display:flex;flex-wrap:wrap;gap:4px}
-.pjtag{padding:2px 6px;border:1px solid var(--dim);font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.pjlink{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:10px;
-  color:var(--g1);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s,gap .2s}
-.pjlink:hover{color:var(--g0);gap:9px}
+    /* =========================================================================
+       FAR-LEFT EDGE SCROLL PROGRESS LASER LINE
+    ========================================================================= */
+    #left-laser-track {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 900;
+      pointer-events: none;
+    }
+    #left-laser-bar {
+      width: 100%;
+      height: 10%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      transition: height 0.12s linear, background-color 0.5s ease, box-shadow 0.5s ease;
+    }
 
-/* ── DASHBOARD SHOWCASE ── */
-.sc-section{background:var(--surf);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
-.sc-main{border:1px solid var(--bd2);overflow:hidden;position:relative;background:var(--bg2)}
-.sc-main::after{content:'';position:absolute;inset:0;pointer-events:none;border:1px solid rgba(57,255,95,.06)}
-.sc-topbar{background:var(--surf);border-bottom:1px solid var(--bd);padding:10px 18px;
-  display:flex;align-items:center;gap:8px}
-.sc-img{width:100%;display:block;filter:brightness(1.05) contrast(1.02);transition:filter .4s}
-.sc-main:hover .sc-img{filter:brightness(1.1) contrast(1.05)}
-.sc-footer{padding:18px 24px;border-top:1px solid var(--bd);
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:var(--surf)}
-.sft{font-family:var(--disp);font-size:16px;font-weight:700}
-.sfs{font-size:11px;color:var(--muted);margin-top:4px}
-.sfchips{display:flex;gap:8px;flex-wrap:wrap}
-.sfchip{padding:4px 10px;border:1px solid var(--bd2);font-size:9px;color:var(--g1);letter-spacing:.1em;text-transform:uppercase}
-.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
-.mini{background:var(--bg2);border:1px solid var(--bd);padding:22px 24px;transition:background .25s,border-color .25s}
-.mini:hover{background:var(--surf2);border-color:var(--bd2)}
-.mnum{font-family:var(--disp);font-size:28px;font-weight:800;color:var(--g0);line-height:1;
-  margin-bottom:4px;text-shadow:0 0 16px rgba(57,255,95,.25)}
-.mlabel{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
-.mtech{font-size:9px;color:var(--g2);margin-top:6px}
+    /* =========================================================================
+       BOOTING AGENTS 12/12 PRELOADER RING
+    ========================================================================= */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #07080a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 44px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #boot-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .boot-center {
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .boot-ring {
+      width: 68px;
+      height: 68px;
+      position: relative;
+    }
+    .boot-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      opacity: 0.18;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.15s ease;
+    }
+    .boot-dot.on {
+      opacity: 1;
+      box-shadow: 0 0 8px currentColor;
+    }
+    .boot-needle {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .boot-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      padding-top: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: #7b808f;
+      text-transform: uppercase;
+    }
 
-/* ── EDUCATION ── */
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.edcard{background:var(--surf);border:1px solid var(--bd);padding:34px 38px;transition:background .25s,border-color .25s}
-.edcard:hover{background:var(--surf2);border-color:var(--bd2)}
-.eddeg{font-family:var(--disp);font-size:17px;font-weight:700;margin-bottom:6px}
-.eduni{font-size:10px;color:var(--g1);letter-spacing:.08em;margin-bottom:5px}
-.edinfo{font-size:11px;color:var(--muted)}
-.edbadge{display:inline-block;margin-top:12px;padding:3px 10px;border:1px solid var(--bd2);font-size:10px;color:var(--g0)}
-.cert-wrap{margin-top:2px;background:var(--surf);border:1px solid var(--bd);padding:30px 38px}
-.cert-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.ctag{padding:4px 11px;border:1px solid var(--bd);font-size:9px;color:var(--muted);
-  letter-spacing:.1em;text-transform:uppercase;transition:all .2s}
-.ctag:hover{border-color:var(--g2);color:var(--g1)}
-.ctag.hot{border-color:rgba(245,166,35,.4);color:var(--amb);background:var(--amb2)}
+    /* =========================================================================
+       TOP-CENTER FLOATING NAVBAR + SITUATION PILL
+    ========================================================================= */
+    .top-nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 800;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .top-nav-pill {
+      pointer-events: auto;
+      background: rgba(12, 14, 19, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    body[data-surface="daylight"] .top-nav-pill {
+      background: rgba(255, 255, 255, 0.90);
+      border-color: rgba(0, 0, 0, 0.12);
+    }
+    .nav-avatar-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #09090b;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.5s ease;
+    }
+    .top-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .top-nav-links a {
+      color: var(--ink-sub);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .top-nav-links a:hover,
+    .top-nav-links a.active {
+      color: var(--ink);
+    }
 
-/* ── CONTACT ── */
-.ct-s{text-align:center}
-.ctinner{max-width:620px;margin:0 auto}
-.ctbig{font-family:var(--disp);font-weight:800;font-size:clamp(42px,8vw,86px);
-  letter-spacing:-.04em;line-height:.9;margin:18px 0 24px}
-.ctbig .a{color:var(--g0);text-shadow:0 0 32px rgba(57,255,95,.35)}
-.ctnote{font-size:12px;color:var(--muted);line-height:1.9;margin-bottom:14px}
-.ctavail{font-size:12px;color:var(--amb);margin-bottom:38px;
-  display:flex;align-items:center;justify-content:center;gap:7px}
-.ctavail::before{content:'$';color:var(--muted);font-family:var(--mono)}
-.ctbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
-.ctinfo{margin-top:44px;padding-top:28px;border-top:1px solid var(--bd);
-  font-size:10px;color:var(--muted);line-height:2.2;letter-spacing:.05em}
+    .situation-chip {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body[data-surface="daylight"] .situation-chip {
+      border-color: rgba(0, 0, 0, 0.15);
+      background: rgba(0, 0, 0, 0.05);
+    }
+    .sit-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      transition: background-color 0.5s ease;
+    }
 
-/* ── FOOTER ── */
-footer{padding:28px 52px;border-top:1px solid var(--bd);background:var(--bg2);
-  display:flex;justify-content:space-between;align-items:center}
-.fcopy{font-size:10px;color:var(--muted);letter-spacing:.08em}
-.flinks{display:flex;gap:18px}
-.flinks a{font-size:10px;color:var(--muted);text-decoration:none;transition:color .2s}
-.flinks a:hover{color:var(--g0)}
+    /* =========================================================================
+       BOTTOM-CENTER FLOATING AGENT SWARM DOCK
+    ========================================================================= */
+    .bottom-swarm-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 850;
+      background: rgba(12, 14, 19, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      padding: 7px 10px 7px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e4e4e7;
+      white-space: nowrap;
+    }
+    .live-green-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: blinkPulse 1.8s infinite;
+    }
+    @keyframes blinkPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .dock-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .dock-icon-btn {
+      border: none;
+      background: transparent;
+      color: #a1a1aa;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 2px 4px;
+      transition: color 0.2s ease;
+    }
+    .dock-icon-btn:hover {
+      color: #ffffff;
+    }
+    .swarm-switch {
+      width: 38px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: none;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.35s ease;
+    }
+    .swarm-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 21px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: left 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .swarm-switch.off {
+      background: #3f3f46;
+    }
+    .swarm-switch.off::after {
+      left: 3px;
+    }
 
-/* ── SCROLL REVEAL ── */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
-.rv.on{opacity:1;transform:none}
-.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+    /* =========================================================================
+       LIVE FIGMA AGENT SELECTION WIREFRAMES & SKELETON MATERIALIZATION
+    ========================================================================= */
+    [data-build] {
+      position: relative;
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+    [data-build].queued {
+      opacity: 0.08;
+      filter: blur(3px);
+    }
+    [data-build].assembling {
+      opacity: 0.94;
+      filter: blur(0px);
+      outline: 1.5px solid var(--sel-blue);
+      outline-offset: 5px;
+      background-image: linear-gradient(
+        90deg,
+        rgba(59, 130, 246, 0.06) 0%,
+        rgba(59, 130, 246, 0.18) 50%,
+        rgba(59, 130, 246, 0.04) 100%
+      );
+    }
+    [data-build].assembling::before {
+      content: attr(data-spec);
+      position: absolute;
+      top: -22px;
+      left: -6px;
+      background: var(--sel-blue);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      z-index: 30;
+      pointer-events: none;
+      text-transform: none;
+      line-height: 1.35;
+    }
+    [data-build].assembling::after {
+      content: "";
+      position: absolute;
+      right: -9px;
+      bottom: -9px;
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border: 1.5px solid var(--sel-blue);
+      z-index: 30;
+      pointer-events: none;
+    }
 
-/* ── GALLERY ── */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
-.gal:empty{display:none}
-.gitem{background:var(--bg2);border:1px solid var(--bd);cursor:zoom-in;overflow:hidden;transition:border-color .25s}
-.gitem:hover{border-color:var(--bd2)}
-.gitem img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
-.gcap{padding:12px 16px;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.gcap b{color:var(--text);font-weight:500}
-#lb{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
-#lb.on{display:flex}
-#lb img{max-width:100%;max-height:100%;border:1px solid var(--bd2)}
-@media(max-width:920px){.gal{grid-template-columns:1fr}}
+    /* =========================================================================
+       12 MULTIPLAYER FIGMA AGENT CURSORS OVERLAY
+    ========================================================================= */
+    #agents-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 790;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.35s ease;
+    }
+    #agents-layer.off {
+      opacity: 0;
+    }
+    .agent-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+      display: flex;
+      align-items: flex-start;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+      transition: opacity 0.25s ease;
+    }
+    .agent-pill {
+      margin-left: 2px;
+      margin-top: 12px;
+      padding: 2.5px 8px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #09090b;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
 
-/* ── RESPONSIVE ── */
-@media(max-width:920px){
-  nav{padding:16px 20px}.nlinks{display:none}
-  section{padding:72px 20px}.hero{padding:108px 20px 60px}
-  .hstats{gap:0}.hstat{padding:14px 20px 14px 0;margin-right:20px}
-  .dax-grid,.prod-grid,.edu-grid{grid-template-columns:1fr}
-  .sk-grid{grid-template-columns:repeat(2,1fr)}
-  .pj-grid,.mini-grid{grid-template-columns:1fr}
-  footer{flex-direction:column;gap:14px;text-align:center}
-}
-</style>
+    /* =========================================================================
+       LAYOUT CONTAINER & SHARED BUTTONS
+    ========================================================================= */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 44px;
+    }
+
+    .accent-text {
+      color: var(--accent);
+      transition: color 0.5s ease;
+    }
+
+    .solid-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 5px;
+      padding: 12px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.5s ease, opacity 0.2s ease;
+    }
+    .solid-cta:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .ghost-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 12px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .ghost-cta:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================================
+       SECTION 01: HERO (GIANT FADING "PORTFOLIO" · NO PORTRAIT PHOTO!)
+    ========================================================================= */
+    .hero-section {
+      min-height: 100vh;
+      padding: 86px 0 56px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .backdrop-word {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: clamp(5.2rem, 17.8vw, 16.4rem);
+      line-height: 0.82;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      text-align: center;
+      width: 100%;
+      user-select: none;
+      background: linear-gradient(
+        180deg,
+        var(--accent) 0%,
+        rgba(var(--accent-rgb), 0.55) 45%,
+        rgba(var(--accent-rgb), 0.04) 94%,
+        transparent 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      pointer-events: none;
+      margin-top: 8px;
+    }
+
+    .hero-foreground {
+      margin-top: -6vw;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 36px;
+      align-items: end;
+      position: relative;
+      z-index: 4;
+    }
+
+    .hello-tag {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .hero-name {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: clamp(3.6rem, 6.6vw, 6.2rem);
+      line-height: 0.90;
+      text-transform: uppercase;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title-role {
+      margin-top: 14px;
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: clamp(1.35rem, 2.2vw, 2.02rem);
+      line-height: 1.04;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: color 0.5s ease;
+    }
+
+    .hero-bio {
+      margin-top: 18px;
+      max-width: 470px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--ink-sub);
+    }
+
+    .hero-btns {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-loc-line {
+      margin-top: 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-right-kpis {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      text-align: right;
+    }
+    .rk-num {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 40px;
+      line-height: 0.92;
+      color: var(--accent);
+      transition: color 0.5s ease;
+    }
+    .rk-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      line-height: 1.4;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       SECTION 02: SELECTED WORK + INLINE INTERACTIVE PROOF + SPOTIFY .PBIX
+    ========================================================================= */
+    .work-section {
+      padding: 120px 0 90px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      transition: color 0.5s ease;
+    }
+
+    .giant-two-line {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: clamp(3.1rem, 6.2vw, 5.4rem);
+      line-height: 0.93;
+      text-transform: uppercase;
+    }
+
+    .work-top-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+
+    .work-mini-counters {
+      display: flex;
+      gap: 42px;
+      margin-top: 26px;
+    }
+    .wmc-val {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 36px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .wmc-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .work-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .ship-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.28s ease, transform 0.28s ease;
+    }
+    .ship-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      transform: translateY(-3px);
+    }
+    .sc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .sc-num {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 36px;
+      line-height: 1;
+      color: var(--accent);
+      transition: color 0.5s ease;
+    }
+    .sc-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sc-title {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 34px;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .sc-sub {
+      font-size: 14px;
+      color: var(--ink-sub);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .sc-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .sc-bullets li {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-sub);
+      padding-left: 18px;
+      position: relative;
+    }
+    .sc-bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+
+    /* Inline Interactive Proof Drawer inside Cards 01, 02, 03 */
+    .proof-trigger-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px dashed var(--line-strong);
+      background: rgba(var(--accent-rgb), 0.07);
+      color: var(--ink);
+      padding: 9px 13px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .proof-trigger-btn:hover {
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.13);
+    }
+    .inline-proof-drawer {
+      display: none;
+      background: #050608;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .inline-proof-drawer.open {
+      display: block;
+    }
+    .mini-code-pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #e4e4e7;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .sc-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .sc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sc-tag {
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--ink-sub);
+    }
+    body[data-surface="daylight"] .sc-tag {
+      background: rgba(0, 0, 0, 0.04);
+    }
+    .sc-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .sc-link:hover {
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       CARD 05: FEATURED SPOTIFY POWER BI DASHBOARD SHOWCASE (1 SINGLE IMAGE!)
+    ========================================================================= */
+    .spotify-showcase-card {
+      margin-top: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 32px 34px;
+      transition: border-color 0.28s ease;
+    }
+    .spotify-showcase-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+    }
+    .spotify-img-frame {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: #031006;
+      cursor: zoom-in;
+      margin: 18px 0 22px;
+    }
+    .spotify-img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .spotify-img-frame.fullscreen {
+      position: fixed;
+      inset: 24px;
+      z-index: 9600;
+      margin: 0;
+      background: rgba(5, 6, 8, 0.97);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .spotify-img-frame.fullscreen img {
+      max-height: 88vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    #spotify-figma-grid {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      background-image: linear-gradient(90deg, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.16) 72%, transparent 72%, transparent 100%);
+      background-size: 8.333% 100%;
+    }
+    #spotify-figma-grid.on {
+      display: block;
+    }
+    .spotify-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .sp-kpi-cell {
+      padding: 14px 16px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+    }
+    body[data-surface="daylight"] .sp-kpi-cell {
+      background: rgba(0, 0, 0, 0.03);
+    }
+    .sp-kpi-num {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--accent);
+      transition: color 0.5s ease;
+    }
+    .sp-kpi-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* =========================================================================
+       SECTION 03: STACK MARQUEE + TRACK RECORD
+    ========================================================================= */
+    .stack-band {
+      padding: 44px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .stack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .marquee-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    }
+    .marquee-rail {
+      display: flex;
+      width: max-content;
+      animation: stackScroll 32s linear infinite;
+    }
+    .marquee-rail:hover {
+      animation-play-state: paused;
+    }
+    @keyframes stackScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .stack-token {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      padding: 0 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      white-space: nowrap;
+    }
+    .stack-token i {
+      font-style: normal;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .track-section {
+      padding: 110px 0;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .colossal-stat {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: clamp(5.5rem, 11vw, 9.5rem);
+      line-height: 0.88;
+      color: var(--accent);
+      margin-top: 22px;
+      transition: color 0.5s ease;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .tl-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .tl-row:first-child {
+      border-top: 1px solid var(--line);
+    }
+    .tl-role {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .tl-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .tl-year {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 26px;
+      color: var(--accent);
+      white-space: nowrap;
+      transition: color 0.5s ease;
+    }
+
+    /* =========================================================================
+       SECTION 04: ABOUT — SKILLS TABLE, PRINCIPLES & QUOTE POSTER
+    ========================================================================= */
+    .about-section {
+      padding: 115px 0;
+      border-top: 1px solid var(--line);
+    }
+    .about-bio-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      margin: 34px 0 56px;
+      font-size: 15px;
+      line-height: 1.76;
+      color: var(--ink-sub);
+    }
+
+    .about-three-col {
+      display: grid;
+      grid-template-columns: 1.05fr 1.05fr 0.9fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .mini-col-hdr {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .kv-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kv-val {
+      text-align: right;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .how-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .how-num {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: 18px;
+      color: var(--accent);
+      line-height: 1.2;
+      transition: color 0.5s ease;
+    }
+    .how-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .how-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.55;
+    }
+
+    .manifesto-poster-card {
+      background: var(--accent);
+      color: #09090b;
+      border-radius: 6px;
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.5s ease;
+    }
+    .manifesto-quote {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      font-size: clamp(1.55rem, 2.2vw, 2.05rem);
+      line-height: 1.06;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       SECTION 05: CONTACT & AGENT SWARM NEST
+    ========================================================================= */
+    .contact-section {
+      padding: 115px 0 110px;
+      border-top: 1px solid var(--line);
+    }
+    .contact-three-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.85fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      transition: padding-left 0.22s ease;
+    }
+    .social-row:hover {
+      padding-left: 8px;
+    }
+    .soc-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .soc-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .soc-val {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .swarm-nest-box {
+      min-height: 165px;
+      margin-top: 18px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .site-bottom-bar {
+      padding: 22px 0 92px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    #toast-pill {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 9500;
+      background: var(--accent);
+      color: #09090b;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    #toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1040px) {
+      main { padding: 0 22px; }
+      .work-top-split,
+      .work-grid-2x2,
+      .track-section,
+      .about-bio-two-col,
+      .about-three-col,
+      .contact-three-col {
+        grid-template-columns: 1fr;
+      }
+      .spotify-kpi-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 680px) {
+      .hero-foreground {
+        grid-template-columns: 1fr;
+        margin-top: -2vw;
+      }
+      .hero-right-kpis {
+        flex-direction: row;
+        flex-wrap: wrap;
+        text-align: left;
+        gap: 28px;
+      }
+      .top-nav-links { display: none; }
+    }
+  </style>
 </head>
-<body>
-<div id="cdot"></div>
-<div id="lb"><img alt=""></div>
+<body data-surface="noir">
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="nlogo"><span class="ps1">~/gb $</span> Gourang Baviskar</div>
-  <div class="nlinks">
-    <a href="#products">Products</a>
-    <a href="#experience">Experience</a>
-    <a href="#showcase">Dashboards</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <div class="navail"><span class="pulse"></span>Open to Work</div>
-</nav>
+  <!-- FAR-LEFT SCROLL PROGRESS LASER LINE -->
+  <div id="left-laser-track"><div id="left-laser-bar"></div></div>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hglow"></div>
-  <div class="hcont">
-    <div class="hprompt">
-      <span class="c1">whoami</span>
-      &nbsp;|&nbsp;<span class="c2">--roles pricing-analyst,senior-data-analyst,bi-engineer</span>
-      &nbsp;|&nbsp;<span class="c2">--location pune-india</span>
-      &nbsp;|&nbsp;<span class="c2">--join immediate</span>
+  <!-- BOOTING AGENTS 12/12 RING -->
+  <div id="boot-screen">
+    <div></div>
+    <div class="boot-center">
+      <div class="boot-ring" id="boot-ring">
+        <div class="boot-needle" id="boot-count-mid">1</div>
+      </div>
+      <div class="f-mono" id="boot-status-txt" style="font-size:11px; letter-spacing:0.18em; color:#a1a1aa;">
+        BOOTING AGENTS 01/12
+      </div>
     </div>
-    <div class="hname">Gourang<br>Baviskar.</div>
-    <div class="hrole">Senior Data Analyst · BI Engineer · Pricing Analytics</div>
-    <p class="hsub">
-      Senior Data Analyst &amp; BI Engineer with <span class="num">5+ years</span> in pricing analytics and BI for global teams
-      across Belgium, UK, US and China. Power BI + Tableau dashboards on SQL Server, BigQuery and Azure Data Factory.
-      Also built two live AI tools for BI developers — <span class="hi">DAXgen</span> (Power BI DAX) and
-      <span class="hi">TableauIQ</span> (Tableau LOD expressions).
-    </p>
-    <div class="hrecruit">Immediate joiner · Pune · open to Netherlands &amp; Europe.</div>
-    <div class="chips" style="margin:14px 0 0"><span class="chip" style="color:var(--amb);border-color:rgba(245,166,35,.4)">Pricing Analyst</span><span class="chip" style="color:var(--amb);border-color:rgba(245,166,35,.4)">Senior Data Analyst</span><span class="chip" style="color:var(--amb);border-color:rgba(245,166,35,.4)">BI Engineer</span></div>
-    <div class="hbtns">
-      <a href="https://daxgen.vercel.app" target="_blank" class="btn btn-g">⚡ DAXgen — AI for Power BI</a>
-      <a href="https://tableauiq.in" target="_blank" class="btn btn-amb">📐 TableauIQ — AI for Tableau</a>
-      <a href="Gourang_Baviskar_Senior_Data_Analyst_Power_BI.pdf" download class="btn btn-ghost">↓ Download Resume</a>
-    </div>
-    <div class="hstats">
-      <div class="hstat"><div class="sv" data-to="5">0</div><div class="sk">Years XP</div></div>
-      <div class="hstat"><div class="sv">35%</div><div class="sk">Fewer Ad-hoc Requests</div></div>
-      <div class="hstat"><div class="sv">500K+</div><div class="sk">Daily Txns Optimised</div></div>
-      <div class="hstat"><div class="sv" data-to="2">0</div><div class="sk">Live AI SaaS Products</div></div>
+    <div class="boot-footer">
+      <span>© 2026 GOURANG BAVISKAR</span>
+      <span>BUILT BY AN AGENT SWARM · FIGMA · POWER BI · GROQ</span>
     </div>
   </div>
-</section>
 
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-t">
-    <span class="ti">Power BI<span class="sep">✦</span></span>
-    <span class="ti">DAX<span class="sep">✦</span></span>
-    <span class="ti">Azure Data Factory<span class="sep">✦</span></span>
-    <span class="ti">SQL Server<span class="sep">✦</span></span>
-    <span class="ti">Python<span class="sep">✦</span></span><span class="ti">Pricing Analytics<span class="sep">✦</span></span><span class="ti">Tableau<span class="sep">✦</span></span><span class="ti">BigQuery<span class="sep">✦</span></span>
-    <span class="ti">LLM Pipelines<span class="sep">✦</span></span>
-    <span class="ti">Agentic AI<span class="sep">✦</span></span>
-    <span class="ti">Databricks<span class="sep">✦</span></span>
-    <span class="ti">Microsoft Fabric<span class="sep">✦</span></span>
-    <span class="ti">Star Schema<span class="sep">✦</span></span>
-    <span class="ti">SSIS · ETL/ELT<span class="sep">✦</span></span>
-    <span class="ti">DAXgen<span class="sep">✦</span></span>
-    <span class="ti">TableauIQ<span class="sep">✦</span></span>
-    <span class="ti">Power BI<span class="sep">✦</span></span>
-    <span class="ti">DAX<span class="sep">✦</span></span>
-    <span class="ti">Azure Data Factory<span class="sep">✦</span></span>
-    <span class="ti">SQL Server<span class="sep">✦</span></span>
-    <span class="ti">Python<span class="sep">✦</span></span><span class="ti">Pricing Analytics<span class="sep">✦</span></span><span class="ti">Tableau<span class="sep">✦</span></span><span class="ti">BigQuery<span class="sep">✦</span></span>
-    <span class="ti">LLM Pipelines<span class="sep">✦</span></span>
-    <span class="ti">Agentic AI<span class="sep">✦</span></span>
-    <span class="ti">Databricks<span class="sep">✦</span></span>
-    <span class="ti">Microsoft Fabric<span class="sep">✦</span></span>
-    <span class="ti">Star Schema<span class="sep">✦</span></span>
-    <span class="ti">SSIS · ETL/ELT<span class="sep">✦</span></span>
-    <span class="ti">DAXgen<span class="sep">✦</span></span>
-    <span class="ti">TableauIQ<span class="sep">✦</span></span>
+  <!-- 12 LIVE MULTIPLAYER FIGMA AGENT CURSORS -->
+  <div id="agents-layer"></div>
+
+  <!-- TOP-CENTER FLOATING NAVBAR + DYNAMIC SITUATION COLOR CHIP -->
+  <div class="top-nav-wrap">
+    <nav class="top-nav-pill">
+      <a href="#home" class="nav-avatar-dot">G</a>
+      <div class="top-nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#work">Work</a>
+        <a href="#track">Track</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="situation-chip" id="situation-btn" onclick="cycleSituationMode()" title="Colors adapt automatically per section situation — click to cycle modes">
+        <span class="sit-dot"></span>
+        <span id="situation-lbl">AUTO: EXECUTIVE</span>
+      </button>
+    </nav>
   </div>
-</div>
 
-<!-- DAXGEN -->
-<section id="daxgen">
-  <div class="si">
-    <div class="slabel rv">01 / Flagship AI Product</div>
-    <h2 class="stitle rv">DAXgen — <span class="acc">AI SaaS.</span></h2>
-    <div class="dax-wrap rv">
-      <div class="dax-grid">
-        <div class="dax-left">
-          <div class="pbadge"><span class="ld"></span>Live · daxgen.vercel.app</div>
-          <div class="dax-hl">Plain English<br>→ <span class="a">DAX.</span></div>
-          <p class="dax-desc">
-            Built and shipped <span class="hi">DAXgen</span> — a live AI SaaS converting plain English into optimized,
-            production-ready Power BI DAX using a <span class="hi">5-agent LLM pipeline</span>.
-            Powered by <span class="hi">Llama 3.3 70B</span> via Groq API.
-            Launched in <span class="hi">48 hours</span>. Real users. Free / Pro / Lifetime tiers.
+  <!-- BOTTOM-CENTER FLOATING AGENT SWARM DOCK -->
+  <div class="bottom-swarm-dock">
+    <span class="live-green-dot"></span>
+    <span id="agents-count-lbl">12 AGENTS LIVE</span>
+    <span class="dock-divider"></span>
+    <button class="dock-icon-btn" onclick="replayCurrentSectionBuild()" title="Replay Live Agent Construction">↻</button>
+    <button class="dock-icon-btn" onclick="toggleDayNightSurface()" id="surface-btn" title="Toggle Midnight Noir / Daylight Paper">◐</button>
+    <span id="agents-state-txt">AGENTS ON</span>
+    <button class="swarm-switch" id="swarm-toggle-btn" onclick="toggleAgentSwarm()" aria-label="Toggle Agents"></button>
+  </div>
+
+  <div id="toast-pill">COPIED TO CLIPBOARD ✓</div>
+
+  <main id="main-column">
+
+    <!-- =======================================================================
+         SECTION 01: HERO (GIANT FADING "PORTFOLIO" · NO PORTRAIT PHOTO!)
+         Situation Color: #FF4D1C (Executive Signal Vermilion)
+    ======================================================================== -->
+    <section class="hero-section" id="home" data-situation-name="EXECUTIVE" data-situation-color="#ff4d1c" data-situation-rgb="255, 77, 28">
+
+      <div class="backdrop-word" data-build data-spec="Display · 1240 × 240">PORTFOLIO</div>
+
+      <div class="hero-foreground">
+        <!-- Left Intro -->
+        <div id="hero-text-zone">
+          <div class="hello-tag" data-build data-spec="Typeset · Greeting">Hello, I'm</div>
+          <h1 class="hero-name" data-build data-spec="Typeset · Hero H1">
+            GOURANG<br />BAVISKAR<span class="accent-text">.</span>
+          </h1>
+          <div class="hero-title-role" data-build data-spec="Palette · Role Headline">
+            PRICING ANALYST, SENIOR DATA<br />ANALYST &amp; AI BI BUILDER
+          </div>
+          <p class="hero-bio" data-build data-spec="Copy · Bio Stream">
+            I build global pricing intelligence, Figma-wireframed Power BI &amp; Tableau dashboards, and 5-agent AI SaaS products that actually ship. Ex-TVH (Belgium MNC) &amp; Ex-eClerx Senior Data Analyst.
           </p>
-          <div class="chips">
-            <span class="chip">Llama 3.3 70B</span><span class="chip">Groq API</span>
-            <span class="chip">Vercel Serverless</span><span class="chip">Supabase Auth</span>
-            <span class="chip">Razorpay</span><span class="chip">JavaScript</span>
+          <div class="hero-btns" data-build data-spec="Layout · CTA Row">
+            <a href="#work" class="solid-cta">VIEW WORK →</a>
+            <a href="Gourang_Baviskar_Data-Analytics.pdf" download class="ghost-cta">RESUME.PDF ↓</a>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="https://daxgen.vercel.app" target="_blank" class="btn btn-g">Launch App ↗</a>
-            <a href="https://github.com/Gourang132" target="_blank" class="btn btn-ghost">GitHub →</a>
+          <div class="hero-loc-line" data-build data-spec="Audit · Geo Status">
+            BASED IN PUNE, INDIA &nbsp;·&nbsp; OPEN TO NETHERLANDS &amp; EUROPE &nbsp;·&nbsp; IMMEDIATE JOINER
           </div>
         </div>
-        <div class="dax-right">
-          <div class="term">
-            <div class="tbar">
-              <span class="td r"></span><span class="td y"></span><span class="td g"></span>
-              <span class="ttitle">daxgen.vercel.app — 5-agent pipeline</span>
-            </div>
-            <div class="tbody">
-              <div class="tl"><span class="ps1">gb@daxgen:~$</span> <span class="cmd">run --input "YTD revenue vs last year by region"</span></div>
-              <div class="tl"><span class="cmt">// ▸ Agent 01: Business Analyst → parsing intent...</span></div>
-              <div class="tl"><span class="cmt">// ▸ Agent 02: Data Model Expert → mapping schema...</span></div>
-              <div class="tl"><span class="cmt">// ▸ Agent 03: DAX Developer → generating formula...</span></div>
-              <div class="tl"><span class="cmt">// ▸ Agent 04: DAX Reviewer → validating &amp; optimizing...</span></div>
-              <div class="tl"><span class="cmt">// ▸ Agent 05: Plain English Explainer → done ✓</span></div>
-              <br>
-              <div class="tl"><span class="kw">YTD_Revenue_vs_LY</span> <span class="out">=</span></div>
-              <div class="tl">&nbsp;&nbsp;<span class="fn">VAR</span> <span class="kw">_ytd</span> <span class="out">= TOTALYTD</span>([Revenue], 'Date'[Date])</div>
-              <div class="tl">&nbsp;&nbsp;<span class="fn">VAR</span> <span class="kw">_ly</span> <span class="out">= CALCULATE</span>(</div>
-              <div class="tl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="out">TOTALYTD</span>([Revenue], 'Date'[Date]),</div>
-              <div class="tl">&nbsp;&nbsp;&nbsp;&nbsp;<span class="out">SAMEPERIODLASTYEAR</span>('Date'[Date]))</div>
-              <div class="tl"><span class="fn">RETURN</span> <span class="out">DIVIDE</span>(<span class="kw">_ytd</span> - <span class="kw">_ly</span>, <span class="kw">_ly</span>)</div>
-              <br>
-              <div class="tl"><span class="cmt">// ✓ Optimized · ✓ Context-aware · ✓ Explained</span></div>
-              <div class="tl"><span class="ps1">gb@daxgen:~$</span> <span class="cur"></span></div>
-            </div>
+
+        <!-- Far-Right Vertical KPI Column -->
+        <div class="hero-right-kpis">
+          <div data-build data-spec="KPI · 01">
+            <div class="rk-num">5+</div>
+            <div class="rk-lbl">YEARS GLOBAL<br />BI &amp; PRICING</div>
           </div>
-          <div class="pipe">
-            <div class="pipe-hdr">5-Agent Pipeline Architecture</div>
-            <div class="arow"><div class="anum">01</div><div class="abody"><span class="an">Business Analyst Agent</span><span class="ar">Parses intent &amp; goal</span></div></div>
-            <div class="arow"><div class="anum">02</div><div class="abody"><span class="an">Data Model Expert</span><span class="ar">Maps schema relationships</span></div></div>
-            <div class="arow"><div class="anum">03</div><div class="abody"><span class="an">DAX Developer Agent</span><span class="ar">Generates optimized formula</span></div></div>
-            <div class="arow"><div class="anum">04</div><div class="abody"><span class="an">DAX Reviewer Agent</span><span class="ar">Validates &amp; stress-tests</span></div></div>
-            <div class="arow"><div class="anum">05</div><div class="abody"><span class="an">Plain English Explainer</span><span class="ar">Human-readable output</span></div></div>
-            <div class="pipe-out">✓ Production-ready DAX delivered in seconds</div>
+          <div data-build data-spec="KPI · 02">
+            <div class="rk-num">02</div>
+            <div class="rk-lbl">AI SAAS APPS<br />LIVE IN PROD</div>
+          </div>
+          <div data-build data-spec="KPI · 03">
+            <div class="rk-num">'26</div>
+            <div class="rk-lbl">IMMEDIATE<br />EU JOINER</div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- PRODUCTS -->
-<section id="products" style="background:var(--surf);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);">
-  <div class="si">
-    <div class="slabel rv">02 / Products I'm Building</div>
-    <h2 class="stitle rv">Two <span class="acc">Live</span> AI Products.<br><span class="dim">DAXgen + TableauIQ.</span></h2>
-    <div class="prod-grid">
-      <div class="pcard green rv">
-        <div class="picon">⚡</div>
-        <div class="pname"><span class="ga">DAX</span>gen</div>
-        <div class="psub g">Live · daxgen.vercel.app</div>
-        <p class="pdesc">AI SaaS converting plain English to production-ready Power BI DAX using a 5-agent LLM pipeline (Llama 3.3 70B). Real users. Paid tiers. Shipped in 48 hours. Built by a BI engineer — for BI engineers.</p>
-        <div class="chips"><span class="chip">Llama 3.3 70B</span><span class="chip">Groq API</span><span class="chip">Vercel</span><span class="chip">Supabase</span><span class="chip">Razorpay</span></div>
-        <br><a href="https://daxgen.vercel.app" target="_blank" class="plink g">Launch App →</a>
-      </div>
-      <div class="pcard amber rv d1">
-        <div class="picon">📐</div>
-        <div class="pname"><span class="aa">Tableau</span>IQ</div>
-        <div class="psub a">Live · tableauiq.in</div>
-        <p class="pdesc">AI SaaS that converts plain English into correct Tableau LOD expressions (FIXED / INCLUDE / EXCLUDE) — powered by a 5-agent LLM pipeline. Handles filter context, nested LODs, and table calc combinations. Free / Pro ₹499/mo / Lifetime ₹2999. Built because LOD expressions break silently and nobody should guess.</p>
-        <div class="chips"><span class="chip">Llama 3.3 70B</span><span class="chip">Groq API</span><span class="chip">Vercel</span><span class="chip">Supabase</span><span class="chip">Razorpay</span><span class="chip">LOD Engine</span></div>
-        <br><a href="https://tableauiq.in" target="_blank" class="plink a">Launch TableauIQ →</a>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- =======================================================================
+         SECTION 02: SELECTED WORK + INLINE INTERACTIVE PROOF + SPOTIFY .PBIX
+         Situation Color Automatically Shifts To: #10B981 (Shipped Emerald)
+    ======================================================================== -->
+    <section class="work-section" id="work" data-situation-name="SHIPPED WORK" data-situation-color="#10b981" data-situation-rgb="16, 185, 129">
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="si">
-    <div class="slabel rv">03 / Experience</div>
-    <h2 class="stitle rv">5+ Years,<br><span class="acc">Global</span> BI &amp; Pricing.</h2>
-    <div class="exp-list">
-      <div class="ecard rv">
-        <div class="ehead"><div><div class="erole">Pricing Performance Analyst</div><div class="eco">TVH · Belgium-based MNC</div></div><div class="eperiod">Jun 2026 – Nov 2026 · Pune / Belgium<br><span class="ecurr">Global MNC</span></div></div>
-        <ul class="eul"><li>Built <span class="hi">Tableau KPI dashboards</span> tracking profit margin, prices and turnover by region, including a filterable KPI one-pager with vs-target indicators, for an international pricing team.</li><li>Built an <span class="hi">alignment tracker</span> comparing two pricing systems during a parallel run, monitoring <span class="num">13</span> percentage KPIs by month.</li><li>Queried and prepared large pricing datasets in <span class="hi">SQL and Google BigQuery (GCP)</span> for trend analysis and ad hoc requests from Belgium-based and cross-functional stakeholders.</li><li>Spent <span class="num">one month in Belgium</span> working in person with colleagues and global stakeholders on turnover, profit and margin reporting.</li></ul>
-        <div class="etags"><span class="etag">Tableau</span><span class="etag">SQL</span><span class="etag">Google BigQuery</span><span class="etag">GCP</span><span class="etag">Pricing Analytics</span><span class="etag">KPI Design</span></div>
-      </div>
-      <div class="ecard rv d1">
-        <div class="ehead"><div><div class="erole">Senior Data Analyst</div><div class="eco">eClerx Services Limited</div></div><div class="eperiod">Apr 2025 – May 2026 · Pune</div></div>
-        <ul class="eul"><li>Owned end-to-end analytics for global BI products — data models and self-service Power BI dashboards used by <span class="num">5+</span> business units; reduced ad-hoc requests by <span class="num">35%</span>.</li><li>Redesigned <span class="hi">T-SQL queries and indexing</span> for a warehouse processing <span class="num">500K+</span> daily transactions, reducing report load time by <span class="num">20%</span>.</li><li>Analysed a <span class="num">~3M-row</span> electronic-component pricing dataset in Python to detect and quantify three types of packaging-variant price mismatches (~13,500, ~250 and ~60 issue groups).</li><li>Integrated <span class="hi">Python ML models</span> into Power BI dashboards, improving revenue forecast accuracy by <span class="num">15%</span>.</li></ul>
-        <div class="etags"><span class="etag">Power BI</span><span class="etag">DAX</span><span class="etag">SQL Server</span><span class="etag">Python</span><span class="etag">Azure Data Factory</span><span class="etag">SSIS</span><span class="etag">Databricks</span><span class="etag">Microsoft Fabric</span></div>
-      </div>
-      <div class="ecard rv d2">
-        <div class="ehead"><div><div class="erole">Data Analyst</div><div class="eco">eClerx Services Limited</div></div><div class="eperiod">Aug 2021 – Apr 2025 · Pune</div></div>
-        <ul class="eul"><li>Built <span class="num">5+</span> Power BI dashboards, owning the lifecycle from data modelling and DAX development to delivery across <span class="num">5+</span> global business units in the UK, US and China.</li><li>Built <span class="hi">Azure Data Factory pipelines</span> that eliminated manual reconciliation of source data.</li><li>Designed <span class="hi">Kimball star/snowflake</span> models and SCD Type 2 structures for enterprise reporting.</li><li>Mentored <span class="num">6</span> junior analysts, contributing to a <span class="num">25%</span> improvement in team velocity.</li></ul>
-        <div class="etags"><span class="etag">Power BI</span><span class="etag">DAX</span><span class="etag">SQL Server</span><span class="etag">Tableau</span><span class="etag">SSIS</span><span class="etag">Python</span><span class="etag">Excel</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="sk-section" id="skills">
-  <div class="si">
-    <div class="slabel rv">04 / Technical Skills</div>
-    <h2 class="stitle rv">Full-Stack<br><span class="acc">Analytics.</span></h2>
-    <div class="sk-grid">
-      <div class="skb rv"><div class="skico">📊</div><div class="skname">Analytics &amp; BI</div><div class="skitems"><span>Power BI · DAX · M Query</span><span>RLS · Incremental Refresh</span><span>Dataflows · Paginated Reports</span><span>Tableau (LOD, Table Calcs) · SSRS</span></div><div class="skbar"><div class="skfill" style="--w:95%"></div></div></div>
-      <div class="skb rv d1"><div class="skico">⚙️</div><div class="skname">Data Engineering</div><div class="skitems"><span>SQL Server · T-SQL</span><span>Azure Data Factory · SSIS</span><span>Star/Snowflake · SCD Type 2</span><span>Google BigQuery · GCP</span><span>ETL/ELT · DWH</span></div><div class="skbar"><div class="skfill" style="--w:88%"></div></div></div>
-      <div class="skb rv d2"><div class="skico">🐍</div><div class="skname">Programming</div><div class="skitems"><span>Python · Pandas · NumPy</span><span>scikit-learn · REST APIs</span><span>Statistical Analysis</span><span>Git · Linux</span></div><div class="skbar"><div class="skfill" style="--w:78%"></div></div></div>
-      <div class="skb rv"><div class="skico">☁️</div><div class="skname">Cloud &amp; Stack</div><div class="skitems"><span>Azure · ADF · Synapse</span><span>Databricks · Fabric</span><span>Power BI Service · AWS</span></div><div class="skbar"><div class="skfill" style="--w:80%"></div></div></div>
-      <div class="skb rv d1"><div class="skico">🤖</div><div class="skname">AI &amp; Product</div><div class="skitems"><span>LLM Pipelines · Agentic AI</span><span>Groq API · Llama 3.3 70B</span><span>Vercel · Supabase · SaaS</span><span>Full Product Ownership</span></div><div class="skbar"><div class="skfill" style="--w:85%"></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="si">
-    <div class="slabel rv">05 / Projects</div>
-    <h2 class="stitle rv">Built.<br><span class="acc">Shipped.</span> Real.</h2>
-    <div class="pj-grid">
-      <div class="pjcard rv"><div class="pjn">01</div><div class="pjname">DAXgen — AI SaaS</div><p class="pjdesc">Live AI product generating optimized Power BI DAX from plain English. 5-agent LLM pipeline. Paid tiers. Razorpay. Shipped in 48 hours with real user traffic.</p><div class="pjtags"><span class="pjtag">Llama 3.3 70B</span><span class="pjtag">Groq API</span><span class="pjtag">Vercel</span><span class="pjtag">Supabase</span></div><a href="https://daxgen.vercel.app" target="_blank" class="pjlink">daxgen.vercel.app →</a></div>
-      <div class="pjcard rv d1"><div class="pjn">02</div><div class="pjname">Newark — E-Commerce Analytics</div><p class="pjdesc">Multi-region Power BI product with RLS for 5 stakeholder groups (revenue, acquisition, inventory KPIs); ADF improved data refresh by 35%. Also tuned an 11M-row SSIS / SQL Server pricing pipeline (targeting ~24 hrs to ~1 hr).</p><div class="pjtags"><span class="pjtag">Power BI</span><span class="pjtag">DAX</span><span class="pjtag">SQL Server</span><span class="pjtag">ADF</span></div></div>
-      <div class="pjcard rv d2"><div class="pjn">03</div><div class="pjname">TVH — Pricing KPI Dashboards</div><p class="pjdesc">Tableau KPI one-pager (profit margin, prices, turnover by region, vs-target indicators) and an alignment tracker comparing two pricing systems across 13 KPIs during a parallel run.</p><div class="pjtags"><span class="pjtag">Tableau</span><span class="pjtag">BigQuery</span><span class="pjtag">SQL</span><span class="pjtag">Pricing</span></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- DASHBOARD SHOWCASE — FIX #3 with actual Spotify screenshot -->
-<section class="sc-section" id="showcase">
-  <div class="si">
-    <div class="slabel rv">06 / Dashboard Showcase</div>
-    <h2 class="stitle rv"><span class="acc">Proof</span> of Work.<br><span class="dim">Real dashboards. Real data.</span></h2>
-
-    <div class="sc-main rv">
-      <div class="sc-topbar">
-        <span class="td r"></span><span class="td y"></span><span class="td g"></span>
-        <span style="font-size:10px;color:var(--muted);margin-left:6px;letter-spacing:.1em;">Power BI Desktop — Spotify Analysis Dashboard.pbix</span>
-        <span style="margin-left:auto;font-size:9px;color:var(--g1);border:1px solid var(--bd2);padding:2px 8px;letter-spacing:.1em;">LIVE PROJECT</span>
-      </div>
-
-      <!-- YOUR ACTUAL SPOTIFY DASHBOARD SCREENSHOT -->
-      <img
-        src="1775542647432_image.png"
-        alt="Spotify Analysis Power BI Dashboard by Gourang Baviskar — 942 tracks, 489bn streams"
-        class="sc-img"
-      >
-
-      <div class="sc-footer">
+      <div class="work-top-split">
         <div>
-          <div class="sft">🎵 Spotify Analysis Dashboard</div>
-          <div class="sfs">942 tracks · 489 billion streams · Artist streaming analytics · Year-over-year trends · Month-by-month breakdown</div>
+          <div class="sec-eyebrow" data-build data-spec="Label · Work">SELECTED WORK</div>
+          <h2 class="giant-two-line" data-build data-spec="Typeset · Section H2">
+            WORK THAT<br /><span class="accent-text">SHIPS.</span>
+          </h2>
         </div>
-        <div class="sfchips">
-          <span class="sfchip">Power BI</span>
-          <span class="sfchip">DAX</span>
-          <span class="sfchip">Custom Theme</span>
-          <span class="sfchip">Slicers</span>
-          <span class="sfchip">SQL Server</span>
+
+        <div>
+          <p style="color:var(--ink-sub); font-size:14.5px; max-width:520px;" data-build data-spec="Copy · Work Intro">
+            Two monetized AI SaaS platforms on Vercel, global MNC pricing governance in Belgium, and enterprise data warehouses. Every build went from raw business ambiguity to daily stakeholder adoption.
+          </p>
+          <div class="work-mini-counters" data-build data-spec="KPI · Summary Strip">
+            <div>
+              <div class="wmc-val">05.</div>
+              <div class="wmc-lbl">FLAGSHIP<br />DELIVERABLES</div>
+            </div>
+            <div>
+              <div class="wmc-val">02.</div>
+              <div class="wmc-lbl">MONETIZED<br />AI SAAS</div>
+            </div>
+            <div>
+              <div class="wmc-val">35%.</div>
+              <div class="wmc-lbl">AD-HOC BI<br />REDUCED</div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- KPI callouts from the dashboard -->
-    <div class="mini-grid">
-      <div class="mini rv">
-        <div class="mnum">942</div>
-        <div class="mlabel">Total Tracks Analysed</div>
-        <div class="mtech">COUNT measure · Spotify dataset</div>
+      <!-- 2x2 Architectural Project Cards with Inline Interactive BI & Pricing Proof! -->
+      <div class="work-grid-2x2">
+
+        <!-- CARD 01: DAXGEN + LIVE INTERACTIVE DAX DRAWER -->
+        <article class="ship-card">
+          <div>
+            <div class="sc-head" data-build data-spec="Layout · Card 01">
+              <span class="sc-num">01</span>
+              <span class="sc-meta">AI SAAS FOUNDER · SHIPPED IN 48H</span>
+            </div>
+            <h3 class="sc-title" data-build data-spec="Typeset · DAXGEN">DAXGEN</h3>
+            <p class="sc-sub" data-build data-spec="Copy · Subtitle">
+              A live AI SaaS converting plain English into optimized, production-ready Power BI DAX measures.
+            </p>
+            <ul class="sc-bullets">
+              <li data-build data-spec="Copy · line 1">Architected a 5-agent LLM pipeline (Intent, Schema, DAX Dev, Reviewer, Plain-English Explainer) on Llama 3.3 70B via Groq.</li>
+              <li data-build data-spec="Copy · line 2">Eliminates row-by-row FILTER() bottlenecks and preserves KEEPFILTERS star-schema slicer context automatically.</li>
+              <li data-build data-spec="Copy · line 3">Shipped end-to-end in 48 hours with Supabase Auth, Vercel Serverless, and Razorpay Free / Pro / Lifetime tiers.</li>
+            </ul>
+
+            <!-- Interactive Live Proof Drawer -->
+            <button class="proof-trigger-btn" onclick="toggleProofDrawer('drawer-dax', this)">
+              <span>⚡ RUN SAMPLE 5-AGENT DAX OUTPUT</span>
+              <span class="drawer-icon">▸</span>
+            </button>
+            <div class="inline-proof-drawer" id="drawer-dax">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="f-mono" style="font-size:10px; color:#34d399;">✓ 01 Intent → ✓ 02 Schema → ✓ 03 DAX → ✓ 04 Review → ✓ 05 Audit</span>
+                <button onclick="copySnippet('dax-sample-code')" class="sc-tag" style="cursor:pointer; color:#fff;">COPY DAX</button>
+              </div>
+              <pre class="mini-code-pre" id="dax-sample-code">YoY_Gross_Margin_Bps =
+VAR _NonPromo = KEEPFILTERS( 'DimProduct'[IsPromo] = FALSE() )
+VAR _CurrGM = CALCULATE( DIVIDE([Total Profit], [Total Turnover]), _NonPromo )
+VAR _PriorGM = CALCULATE( DIVIDE([Total Profit], [Total Turnover]), _NonPromo, SAMEPERIODLASTYEAR('DimDate'[Date]) )
+RETURN IF( NOT ISBLANK(_CurrGM) && NOT ISBLANK(_PriorGM), (_CurrGM - _PriorGM) * 10000 )</pre>
+            </div>
+          </div>
+
+          <div class="sc-foot" data-build data-spec="Tokens · Stack">
+            <div class="sc-tags">
+              <span class="sc-tag">Llama 3.3 70B</span>
+              <span class="sc-tag">Groq API</span>
+              <span class="sc-tag">Power BI DAX</span>
+              <span class="sc-tag">Supabase</span>
+              <span class="sc-tag">Razorpay</span>
+            </div>
+            <a href="https://daxgen.vercel.app" target="_blank" rel="noopener" class="sc-link">LIVE ↗</a>
+          </div>
+        </article>
+
+        <!-- CARD 02: TABLEAUIQ + LIVE INTERACTIVE LOD DRAWER -->
+        <article class="ship-card">
+          <div>
+            <div class="sc-head" data-build data-spec="Layout · Card 02">
+              <span class="sc-num">02</span>
+              <span class="sc-meta">AI SAAS FOUNDER · LOD ENGINE</span>
+            </div>
+            <h3 class="sc-title" data-build data-spec="Typeset · TABLEAUIQ">TABLEAUIQ</h3>
+            <p class="sc-sub" data-build data-spec="Copy · Subtitle">
+              An AI copilot that translates business questions into order-of-operations-safe Tableau LOD expressions.
+            </p>
+            <ul class="sc-bullets">
+              <li data-build data-spec="Copy · line 1">Synthesizes exact FIXED, INCLUDE, and EXCLUDE expressions with nested cohort &amp; table-calculation compatibility.</li>
+              <li data-build data-spec="Copy · line 2">Audits Tableau Context Filter precedence so regional and date slicers never silently skew denominators.</li>
+              <li data-build data-spec="Copy · line 3">Monetized live at tableauiq.in with Free, Pro (₹499/mo), and Lifetime (₹2999) plans for BI analysts.</li>
+            </ul>
+
+            <!-- Interactive Live Proof Drawer -->
+            <button class="proof-trigger-btn" onclick="toggleProofDrawer('drawer-lod', this)">
+              <span>📐 RUN SAMPLE 5-AGENT TABLEAU LOD</span>
+              <span class="drawer-icon">▸</span>
+            </button>
+            <div class="inline-proof-drawer" id="drawer-lod">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="f-mono" style="font-size:10px; color:#38bdf8;">✓ Order-of-Operations Verified · Context-Filter Safe</span>
+                <button onclick="copySnippet('lod-sample-code')" class="sc-tag" style="cursor:pointer; color:#fff;">COPY LOD</button>
+              </div>
+              <pre class="mini-code-pre" id="lod-sample-code">// 1. Lifetime Acquisition Quarter per Customer
+{ FIXED [Customer ID] : MIN( DATETRUNC('quarter', [Order Date]) ) }
+
+// 2. Cohort Repeat Retention Ratio
+COUNTD( IF DATETRUNC('quarter', [Order Date]) > [First Quarter] THEN [Customer ID] END )
+/ ATTR( { FIXED [First Quarter] : COUNTD([Customer ID]) } )</pre>
+            </div>
+          </div>
+
+          <div class="sc-foot" data-build data-spec="Tokens · Stack">
+            <div class="sc-tags">
+              <span class="sc-tag">Tableau LOD</span>
+              <span class="sc-tag">Llama 3.3 70B</span>
+              <span class="sc-tag">Groq</span>
+              <span class="sc-tag">Vercel</span>
+              <span class="sc-tag">Supabase</span>
+            </div>
+            <a href="https://tableauiq.in" target="_blank" rel="noopener" class="sc-link">LIVE ↗</a>
+          </div>
+        </article>
+
+        <!-- CARD 03: TVH BELGIUM PRICING + LIVE INTERACTIVE 13-KPI DRIFT SIMULATOR -->
+        <article class="ship-card">
+          <div>
+            <div class="sc-head" data-build data-spec="Layout · Card 03">
+              <span class="sc-num">03</span>
+              <span class="sc-meta">BELGIUM MNC · JUN 2026 – NOV 2026</span>
+            </div>
+            <h3 class="sc-title" data-build data-spec="Typeset · TVH PRICING">TVH PRICING BI.</h3>
+            <p class="sc-sub" data-build data-spec="Copy · Subtitle">
+              Global pricing performance &amp; parallel-system reconciliation suite for a Belgium-headquartered MNC.
+            </p>
+            <ul class="sc-bullets">
+              <li data-build data-spec="Copy · line 1">Built executive Tableau KPI dashboards &amp; a filterable one-pager tracking regional profit margin, prices, and turnover vs. target.</li>
+              <li data-build data-spec="Copy · line 2">Engineered a parallel-run alignment tracker comparing two pricing engines across 13 monthly percentage KPIs.</li>
+              <li data-build data-spec="Copy · line 3">Collaborated 1 month on-site in Belgium directly with international stakeholders backed by SQL &amp; Google BigQuery (GCP).</li>
+            </ul>
+
+            <!-- Interactive 13-KPI Pricing Drift Simulator (Pure Vector — Zero Client Data) -->
+            <button class="proof-trigger-btn" onclick="toggleProofDrawer('drawer-pricing', this); renderMiniPricingSpark();">
+              <span>📊 SIMULATE 13-KPI PARALLEL DRIFT &amp; MARGIN</span>
+              <span class="drawer-icon">▸</span>
+            </button>
+            <div class="inline-proof-drawer" id="drawer-pricing">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;" class="f-mono">
+                <span style="font-size:10.5px; color:#a1a1aa;">PRICE LEVER: <strong id="mini-p-lbl" style="color:#fff;">+3%</strong></span>
+                <input id="mini-p-slider" type="range" min="-6" max="10" value="3" oninput="renderMiniPricingSpark()" style="accent-color:var(--accent); cursor:pointer;" />
+                <span id="mini-gm-lbl" style="font-size:10.5px; color:#34d399;">GM: 33.1% (+3.1%)</span>
+              </div>
+              <div id="mini-spark-svg"></div>
+            </div>
+          </div>
+
+          <div class="sc-foot" data-build data-spec="Tokens · Stack">
+            <div class="sc-tags">
+              <span class="sc-tag">Tableau</span>
+              <span class="sc-tag">BigQuery (GCP)</span>
+              <span class="sc-tag">SQL</span>
+              <span class="sc-tag">Pricing KPIs</span>
+              <span class="sc-tag">1 Month Belgium</span>
+            </div>
+            <a href="#contact" class="sc-link">WALKTHROUGH →</a>
+          </div>
+        </article>
+
+        <!-- CARD 04: NEWARK ENTERPRISE BI & 11M-ROW PIPELINE -->
+        <article class="ship-card">
+          <div>
+            <div class="sc-head" data-build data-spec="Layout · Card 04">
+              <span class="sc-num">04</span>
+              <span class="sc-meta">ENTERPRISE SCALE · 500K+ DAILY TXNS</span>
+            </div>
+            <h3 class="sc-title" data-build data-spec="Typeset · NEWARK BI">NEWARK &amp; DWH SCALE</h3>
+            <p class="sc-sub" data-build data-spec="Copy · Subtitle">
+              Multi-region Row-Level Security Power BI ecosystems, 11M-row SQL pipelines, and 3M-row Python pricing audits.
+            </p>
+            <ul class="sc-bullets">
+              <li data-build data-spec="Copy · line 1">Delivered RLS Power BI products for 5+ global BUs (-35% ad-hoc load) and tuned T-SQL on 500K+ daily warehouse transactions (-20% load time).</li>
+              <li data-build data-spec="Copy · line 2">Optimized an 11M-row SSIS/SQL pricing pipeline (~24 hrs → ~1 hr) and improved ADF refresh speed by 35%.</li>
+              <li data-build data-spec="Copy · line 3">Audited ~3M electronic-component SKU rows in Python (~13,810 packaging-variant mismatches caught) and integrated ML forecasts (+15% accuracy).</li>
+            </ul>
+          </div>
+          <div class="sc-foot" data-build data-spec="Tokens · Stack">
+            <div class="sc-tags">
+              <span class="sc-tag">Power BI</span>
+              <span class="sc-tag">DAX &amp; RLS</span>
+              <span class="sc-tag">ADF &amp; SSIS</span>
+              <span class="sc-tag">Python ML</span>
+              <span class="sc-tag">T-SQL</span>
+            </div>
+            <a href="https://github.com/Gourang132" target="_blank" rel="noopener" class="sc-link">GITHUB ↗</a>
+          </div>
+        </article>
+
       </div>
-      <div class="mini rv d1">
-        <div class="mnum">489bn</div>
-        <div class="mlabel">Total Streams Modelled</div>
-        <div class="mtech">SUM aggregation · Year &amp; month filters</div>
+
+      <!-- =====================================================================
+           CARD 05: FEATURED SPOTIFY POWER BI DASHBOARD SCREENSHOT (ONLY 1 IMAGE!)
+      ====================================================================== -->
+      <article class="spotify-showcase-card" id="spotify-proof">
+        <div class="sc-head" style="flex-wrap:wrap; gap:12px;" data-build data-spec="Figma · Dashboard Proof">
+          <div style="display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;">
+            <span class="sc-num">05</span>
+            <h3 class="sc-title" style="margin-bottom:0;">SPOTIFY 489B POWER BI DASHBOARD</h3>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="sc-tag" style="cursor:pointer; padding:6px 12px;" onclick="toggleSpotifyGrid()">📐 TOGGLE FIGMA 12-COL SPECS</button>
+            <button class="sc-tag" style="cursor:pointer; padding:6px 12px; border-color:var(--accent); color:var(--ink);" onclick="toggleSpotifyFullscreen()">⛶ FULLSCREEN ZOOM</button>
+          </div>
+        </div>
+
+        <p class="sc-sub" style="margin-bottom:0;" data-build data-spec="Copy · Dashboard Note">
+          Actual Power BI Desktop build (<span class="f-mono">Spotify_Analysis_Dashboard.pbix</span>) wireframed with Figma card hierarchy—modelling 942 tracks, 489 billion streams, release-day launch curves, and custom Top 5 Artist visual cards.
+        </p>
+
+        <!-- THE SINGLE SPOTIFY SCREENSHOT IMAGE IN THE ENTIRE PORTFOLIO -->
+        <div class="spotify-img-frame" id="spotify-frame-holder" onclick="toggleSpotifyFullscreen()" data-build data-spec="PBIX · 1108 × 676">
+          <img src="1775542647432_image.png" id="spotify-pbix-img" alt="Spotify Analysis Power BI Dashboard by Gourang Baviskar — 942 tracks, 489bn streams" loading="lazy" />
+          <div id="spotify-figma-grid">
+            <div class="f-mono" style="position:absolute; top:12px; left:12px; background:#3b82f6; color:#fff; padding:4px 10px; border-radius:4px; font-size:10.5px; font-weight:700;">
+              FIGMA 12-COL WIREFRAME · TRACK &amp; ARTIST SLICERS + 5× AUTO-LAYOUT ARTIST CARDS
+            </div>
+          </div>
+        </div>
+
+        <div class="spotify-kpi-bar" data-build data-spec="KPI · PBIX Readout">
+          <div class="sp-kpi-cell">
+            <div class="sp-kpi-num">942</div>
+            <div class="sp-kpi-txt">TOTAL TRACKS ANALYSED</div>
+          </div>
+          <div class="sp-kpi-cell">
+            <div class="sp-kpi-num">489BN</div>
+            <div class="sp-kpi-txt">TOTAL STREAMS MODELLED</div>
+          </div>
+          <div class="sp-kpi-cell">
+            <div class="sp-kpi-num">80BN</div>
+            <div class="sp-kpi-txt">DAY-1 RELEASE SPIKE</div>
+          </div>
+          <div class="sp-kpi-cell">
+            <div class="sp-kpi-num">TOP 5</div>
+            <div class="sp-kpi-txt">THE WEEKND · ED SHEERAN +3</div>
+          </div>
+        </div>
+
+        <div class="sc-foot">
+          <div class="sc-tags">
+            <span class="sc-tag">Power BI Desktop</span>
+            <span class="sc-tag">Custom DAX</span>
+            <span class="sc-tag">Figma UI Layout</span>
+            <span class="sc-tag">Dynamic Slicers</span>
+            <span class="sc-tag">SQL Server</span>
+          </div>
+          <span class="sc-meta">CLICK DASHBOARD TO EXPAND ⛶</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- =======================================================================
+         SECTION 03: STACK MARQUEE + TRACK RECORD
+         Situation Color Automatically Shifts To: #F59E0B (Pricing & Scale Amber)
+    ======================================================================== -->
+    <div id="track" data-situation-name="PRICING & SCALE" data-situation-color="#f59e0b" data-situation-rgb="245, 158, 11">
+
+      <div class="stack-band">
+        <div class="stack-head">
+          <span class="accent-text">STACK I SHIP WITH</span>
+          <span style="color:var(--muted);">16 TOOLS · BI · WAREHOUSING · AGENTIC AI</span>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-rail">
+            <span class="stack-token">Power BI <i>✦</i></span>
+            <span class="stack-token">Advanced DAX <i>✦</i></span>
+            <span class="stack-token">Tableau LOD <i>✦</i></span>
+            <span class="stack-token">Figma UI <i>✦</i></span>
+            <span class="stack-token">SQL Server (T-SQL) <i>✦</i></span>
+            <span class="stack-token">Google BigQuery <i>✦</i></span>
+            <span class="stack-token">Azure Data Factory <i>✦</i></span>
+            <span class="stack-token">Python &amp; Pandas <i>✦</i></span>
+            <span class="stack-token">SSIS ETL <i>✦</i></span>
+            <span class="stack-token">Microsoft Fabric <i>✦</i></span>
+            <span class="stack-token">Databricks <i>✦</i></span>
+            <span class="stack-token">Llama 3.3 70B <i>✦</i></span>
+            <span class="stack-token">Groq API <i>✦</i></span>
+            <span class="stack-token">Supabase &amp; Vercel <i>✦</i></span>
+            <span class="stack-token">Power BI <i>✦</i></span>
+            <span class="stack-token">Advanced DAX <i>✦</i></span>
+            <span class="stack-token">Tableau LOD <i>✦</i></span>
+            <span class="stack-token">Figma UI <i>✦</i></span>
+            <span class="stack-token">SQL Server (T-SQL) <i>✦</i></span>
+            <span class="stack-token">Google BigQuery <i>✦</i></span>
+            <span class="stack-token">Azure Data Factory <i>✦</i></span>
+            <span class="stack-token">Python &amp; Pandas <i>✦</i></span>
+            <span class="stack-token">SSIS ETL <i>✦</i></span>
+            <span class="stack-token">Microsoft Fabric <i>✦</i></span>
+            <span class="stack-token">Databricks <i>✦</i></span>
+            <span class="stack-token">Llama 3.3 70B <i>✦</i></span>
+            <span class="stack-token">Groq API <i>✦</i></span>
+            <span class="stack-token">Supabase &amp; Vercel <i>✦</i></span>
+          </div>
+        </div>
       </div>
-      <div class="mini rv d2">
-        <div class="mnum">Top 5</div>
-        <div class="mlabel">Artist Cards — Custom Visual</div>
-        <div class="mtech">The Weeknd · Ed Sheeran · Lewis Capaldi +2</div>
+
+      <section class="track-section">
+        <div>
+          <div class="sec-eyebrow" data-build data-spec="Label · Track">TRACK RECORD</div>
+          <h2 class="giant-two-line" data-build data-spec="Typeset · Track H2">
+            BUILT FAST.<br /><span class="accent-text">SHIPPED REAL.</span>
+          </h2>
+          <div class="colossal-stat" data-build data-spec="KPI · Monument">35%.</div>
+          <p style="color:var(--ink-sub); font-size:14.5px; max-width:380px; margin-top:12px;" data-build data-spec="Copy · Impact Note">
+            fewer ad-hoc BI requests across 5+ global business units—backed by 500K+ daily warehouse transactions optimized and an 11M-row pricing pipeline tuned from ~24h to ~1h.
+          </p>
+        </div>
+
+        <div class="timeline-list">
+          <div class="tl-row" data-build data-spec="Timeline · TVH">
+            <div>
+              <div class="tl-role">Pricing Performance Analyst</div>
+              <div class="tl-sub">TVH (BELGIUM MNC) · 1 MONTH ON-SITE IN BELGIUM · 13-KPI PARALLEL RUN</div>
+            </div>
+            <div class="tl-year">2026</div>
+          </div>
+
+          <div class="tl-row" data-build data-spec="Timeline · eClerx Sr">
+            <div>
+              <div class="tl-role">Senior Data Analyst</div>
+              <div class="tl-sub">ECLERX SERVICES · 500K+ DAILY TXNS · 3M-ROW PYTHON PRICING QA · ML +15%</div>
+            </div>
+            <div class="tl-year">2026</div>
+          </div>
+
+          <div class="tl-row" data-build data-spec="Timeline · AI SaaS">
+            <div>
+              <div class="tl-role">Two AI SaaS Products in Production</div>
+              <div class="tl-sub">DAXGEN.VERCEL.APP &amp; TABLEAUIQ.IN · 5-AGENT LLAMA 3.3 70B PIPELINES</div>
+            </div>
+            <div class="tl-year">LIVE</div>
+          </div>
+
+          <div class="tl-row" data-build data-spec="Timeline · eClerx DA">
+            <div>
+              <div class="tl-role">Data Analyst &amp; BI Engineer</div>
+              <div class="tl-sub">ECLERX · UK, US &amp; CHINA STAKEHOLDERS · KIMBALL STAR SCHEMA · MENTORED 6</div>
+            </div>
+            <div class="tl-year">'21–'25</div>
+          </div>
+
+          <div class="tl-row" data-build data-spec="Timeline · Symbiosis">
+            <div>
+              <div class="tl-role">PGDM — Data Science &amp; Management</div>
+              <div class="tl-sub">SYMBIOSIS INTERNATIONAL UNIVERSITY · CGPA 3.8 / 4.0 · A GRADE</div>
+            </div>
+            <div class="tl-year">3.8</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================================
+         SECTION 04: ABOUT — SKILLS TABLE, PRINCIPLES & QUOTE POSTER
+         Situation Color Automatically Shifts To: #38BDF8 (Systems Blueprint Cyan)
+    ======================================================================== -->
+    <section class="about-section" id="about" data-situation-name="ARCHITECTURE" data-situation-color="#38bdf8" data-situation-rgb="56, 189, 248">
+      <div class="sec-eyebrow" data-build data-spec="Label · About">ABOUT</div>
+      <h2 class="giant-two-line" data-build data-spec="Typeset · About H2">
+        NOT JUST DATA.<br /><span class="accent-text">DECISIONS THAT SHIP.</span>
+      </h2>
+
+      <div class="about-bio-two-col">
+        <p data-build data-spec="Copy · Bio Col 1">
+          I'm a Senior Data Analyst, Pricing Performance Specialist, and BI Engineer in Pune with 5+ years delivering enterprise analytics across Belgium, the UK, the US, and China—including spending a full month on-site in Belgium partnering face-to-face with TVH's global pricing stakeholders.
+        </p>
+        <p data-build data-spec="Copy · Bio Col 2">
+          Most days that means Figma-wireframed Power BI and Tableau dashboards on the front, T-SQL, Google BigQuery, and Azure Data Factory on the back, and Python or 5-agent Llama 3.3 70B pipelines wherever silent formula bugs or pricing anomalies can leak margin.
+        </p>
       </div>
-    </div>
 
-    <div class="gal" id="gallery"></div>
+      <div class="about-three-col">
+        <div data-build data-spec="Table · Skills Matrix">
+          <div class="mini-col-hdr">EDUCATION &amp; SKILLS</div>
+          <div style="margin-bottom:16px;">
+            <div style="font-weight:700; font-size:15px; color:var(--ink);">PGDM Data Science · Symbiosis (3.8/4.0)</div>
+            <div style="font-size:13px; color:var(--muted);">BSc Computer Science · First Class Distinction</div>
+          </div>
+          <div class="kv-row"><span class="kv-key">BI &amp; UI</span><span class="kv-val">Power BI, DAX, Tableau, Figma</span></div>
+          <div class="kv-row"><span class="kv-key">DATA ENG</span><span class="kv-val">SQL Server, BigQuery, ADF, SSIS</span></div>
+          <div class="kv-row"><span class="kv-key">MODELING</span><span class="kv-val">Kimball Star, SCD Type 2, RLS</span></div>
+          <div class="kv-row"><span class="kv-key">PYTHON</span><span class="kv-val">Pandas, NumPy, scikit-learn</span></div>
+          <div class="kv-row"><span class="kv-key">CLOUD</span><span class="kv-val">Fabric, Databricks, Azure, GCP</span></div>
+          <div class="kv-row"><span class="kv-key">AI SAAS</span><span class="kv-val">Llama 3.3 70B, Groq, Supabase</span></div>
+        </div>
 
-    <div style="margin-top:2px;background:var(--bg2);border:1px solid var(--bd);padding:28px 32px;" class="rv">
-      <div style="font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">💡 More dashboards available on request</div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.85;"><strong style="color:var(--text)">TVH</strong> Tableau pricing KPI one-pager &nbsp;·&nbsp; <strong style="color:var(--text)">Newark</strong> multi-region Power BI (RLS) &nbsp;·&nbsp; <strong style="color:var(--text)">eClerx</strong> internal BI products — walkthrough available in interviews (client data stays private).</div>
-      <a href="mailto:gourangbaviskar777@gmail.com" class="btn btn-ghost" style="margin-top:18px;display:inline-flex;">Request Dashboard Walkthrough →</a>
-    </div>
-  </div>
-</section>
+        <div data-build data-spec="Layout · Principles">
+          <div class="mini-col-hdr">HOW I WORK</div>
+          <div class="how-item">
+            <span class="how-num">01</span>
+            <div>
+              <div class="how-title">Audit what can silently break</div>
+              <div class="how-desc">Tableau LOD filter context, DAX row iterators, and 3M-row SKU packaging-variant price inversions.</div>
+            </div>
+          </div>
+          <div class="how-item">
+            <span class="how-num">02</span>
+            <div>
+              <div class="how-title">Wireframe in Figma, engineer in BI</div>
+              <div class="how-desc">Design executive KPI hierarchy first so self-service dashboards cut ad-hoc tickets by 35%.</div>
+            </div>
+          </div>
+          <div class="how-item">
+            <span class="how-num">03</span>
+            <div>
+              <div class="how-title">Multi-agent AI in the loop</div>
+              <div class="how-desc">5 specialized LLM agents parse schema and stress-test formulas before anything reaches production.</div>
+            </div>
+          </div>
+          <div class="how-item">
+            <span class="how-num">04</span>
+            <div>
+              <div class="how-title">Ship fast, scale globally</div>
+              <div class="how-desc">48-hour SaaS velocity paired with enterprise governance proven across Belgium, UK, US, and China.</div>
+            </div>
+          </div>
+        </div>
 
-<!-- EDUCATION -->
-<section>
-  <div class="si">
-    <div class="slabel rv">07 / Education</div>
-    <h2 class="stitle rv">Always<br><span class="acc">Learning.</span></h2>
-    <div class="edu-grid">
-      <div class="edcard rv"><div class="eddeg">PGDM — Data Science &amp; Management</div><div class="eduni">Symbiosis International University</div><div class="edinfo">2024 – Present · Part-time alongside full-time work</div><div class="edbadge">CGPA 3.8 / 4.0 · A Grade</div></div>
-      <div class="edcard rv d1"><div class="eddeg">BSc — Computer Science</div><div class="eduni">North Maharashtra University</div><div class="edinfo">Jul 2017 – Mar 2020</div><div class="edbadge">First Class Distinction</div></div>
-    </div>
-    <div class="cert-wrap rv">
-      <div class="skname" style="font-size:15px;">Certifications</div>
-      <div class="cert-tags">
-        <span class="ctag hot">PL-300 Power BI Associate — In Progress</span>
-        <span class="ctag">Data Science &amp; AI — upGrad</span>
-        <span class="ctag">Power BI Training — Edureka</span>
-        <span class="ctag">Advanced Excel — Coursera</span>
-        <span class="ctag">SAS Analytics — Great Learning</span>
-        <span class="ctag">be10x AI Tools Workshop</span>
+        <div class="manifesto-poster-card" data-build data-spec="Palette · Quote Card">
+          <div class="manifesto-quote">
+            WIREFRAME THE CLARITY. THEN ENGINEER THE PIPELINE THAT PROVES MARGIN CAN'T SILENTLY LEAK.
+          </div>
+          <div class="f-mono" style="font-size:12px; font-weight:700; margin-top:24px;">
+            — Gourang
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- CONTACT -->
-<section class="ct-s" id="contact">
-  <div class="ctinner">
-    <div class="slabel rv" style="justify-content:center">08 / Let's Connect</div>
-    <h2 class="ctbig rv">Open to<br><span class="a">Great Work.</span></h2>
-    <p class="ctnote rv">Open to Pricing Analyst, Senior Data Analyst and BI Engineer roles at product-based MNCs. Pune-based, open to the Netherlands &amp; Europe.</p>
-    <div class="ctavail rv">Immediate joiner.</div>
-    <div class="ctbtns rv">
-      <a href="mailto:gourangbaviskar777@gmail.com" class="btn btn-g">✉ Email Me</a>
-      <a href="Gourang_Baviskar_Senior_Data_Analyst_Power_BI.pdf" download class="btn btn-amb">↓ Resume</a>
-      <a href="https://linkedin.com/in/gourang-baviskar7799" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
-      <a href="https://daxgen.vercel.app" target="_blank" class="btn btn-ghost">⚡ DAXgen ↗</a>
-      <a href="https://tableauiq.in" target="_blank" class="btn btn-ghost">📐 TableauIQ ↗</a>
-    </div>
-    <div class="ctinfo rv">
-      +91 7744880092 · gourangbaviskar777@gmail.com · Pune, India<br>
-      github.com/Gourang132 · linkedin.com/in/gourang-baviskar7799 · gourangb-analytics.vercel.app
-    </div>
-  </div>
-</section>
+    <!-- =======================================================================
+         SECTION 05: CONTACT — "LET'S WORK TOGETHER." + "SHIP IT FOR REAL."
+         Situation Color Automatically Shifts To: #FF5722 (Action Signal Coral)
+    ======================================================================== -->
+    <section class="contact-section" id="contact" data-situation-name="CONNECT" data-situation-color="#ff5722" data-situation-rgb="255, 87, 34">
+      <div class="contact-three-col">
+        <div>
+          <div class="sec-eyebrow" data-build data-spec="Label · Contact">CONTACT</div>
+          <h2 class="giant-two-line" data-build data-spec="Typeset · Contact H2">
+            LET'S WORK<br /><span class="accent-text">TOGETHER.</span>
+          </h2>
+          <p style="color:var(--ink-sub); font-size:14.5px; margin:18px 0 26px; max-width:360px;" data-build data-spec="Copy · Availability">
+            Open to Pricing Analyst, Senior Data Analyst, and BI Engineer roles at product MNCs. Immediate joiner in Pune · Open to Netherlands &amp; Europe.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;" data-build data-spec="Layout · Contact CTA">
+            <button class="solid-cta" onclick="copyEmail()">EMAIL ME →</button>
+            <a href="Gourang_Baviskar_Data-Analytics.pdf" download class="ghost-cta">RESUME ↓</a>
+          </div>
+        </div>
 
-<footer>
-  <div class="fcopy">© 2026 Gourang Baviskar. Built with precision.</div>
-  <div class="flinks">
-    <a href="https://daxgen.vercel.app" target="_blank">DAXgen</a>
-    <a href="https://tableauiq.in" target="_blank">TableauIQ</a>
-    <a href="https://linkedin.com/in/gourang-baviskar7799" target="_blank">LinkedIn</a>
-    <a href="https://github.com/Gourang132" target="_blank">GitHub</a>
-    <a href="mailto:gourangbaviskar777@gmail.com">Email</a>
-  </div>
-</footer>
+        <div data-build data-spec="Layout · Channels">
+          <a href="mailto:gourangbaviskar777@gmail.com" onclick="copyEmail()" class="social-row">
+            <span class="soc-ico">✉</span>
+            <div>
+              <div class="soc-lbl">EMAIL (CLICK TO COPY)</div>
+              <div class="soc-val">gourangbaviskar777@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/gourang-baviskar7799" target="_blank" rel="noopener" class="social-row">
+            <span class="soc-ico">in</span>
+            <div>
+              <div class="soc-lbl">LINKEDIN</div>
+              <div class="soc-val">in/gourang-baviskar7799</div>
+            </div>
+          </a>
+          <a href="https://github.com/Gourang132" target="_blank" rel="noopener" class="social-row">
+            <span class="soc-ico">⌘</span>
+            <div>
+              <div class="soc-lbl">GITHUB</div>
+              <div class="soc-val">Gourang132</div>
+            </div>
+          </a>
+          <a href="https://daxgen.vercel.app" target="_blank" rel="noopener" class="social-row">
+            <span class="soc-ico">⚡</span>
+            <div>
+              <div class="soc-lbl">LIVE AI SAAS</div>
+              <div class="soc-val">daxgen.vercel.app · tableauiq.in</div>
+            </div>
+          </a>
+        </div>
 
-<script>
-/* ── CURSOR: direct pixel position, zero lerp, zero jitter ── */
-const dot = document.getElementById('cdot');
-document.addEventListener('mousemove', e => {
-  dot.style.left = e.clientX + 'px';
-  dot.style.top  = e.clientY + 'px';
-}, {passive: true});
-document.querySelectorAll('a, button, .ecard, .pcard, .pjcard, .skb, .mini').forEach(el => {
-  el.addEventListener('mouseenter', () => dot.classList.add('big'));
-  el.addEventListener('mouseleave', () => dot.classList.remove('big'));
-});
+        <div>
+          <h3 class="giant-two-line" style="font-size:clamp(2.2rem, 3.8vw, 3.3rem);" data-build data-spec="Typeset · Signoff">
+            SHIP IT<br /><span class="accent-text">FOR REAL.</span>
+          </h3>
+          <div class="swarm-nest-box" id="swarm-nest">
+            +91 7744880092 · PUNE ↔ EUROPE<br />
+            [ AGENT SWARM DOCKING ZONE ]
+          </div>
+        </div>
+      </div>
+    </section>
 
-/* ── NAV ── */
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 40), {passive: true});
+    <footer class="site-bottom-bar">
+      <span>© 2026 GOURANG BAVISKAR</span>
+      <span>BUILT BY AN AGENT SWARM · POWER BI · TABLEAU · FIGMA · GROQ</span>
+    </footer>
 
-/* ── SCROLL REVEAL ── */
-const ro = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
-}, {threshold: 0.1});
-document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+  </main>
 
-/* ── SKILL BARS ── */
-const bo = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.querySelectorAll('.skfill').forEach(b => b.classList.add('go'));
-  });
-}, {threshold: 0.4});
-document.querySelectorAll('.skb').forEach(b => bo.observe(b));
+  <script>
+    /* =========================================================================
+       1. THE 12 AUTONOMOUS FIGMA MULTIPLAYER AGENTS (WITH READING SAFE-ZONES!)
+    ========================================================================= */
+    const AGENT_ROSTER = [
+      { name: 'Palette',  icon: '🎨', color: '#facc15' },
+      { name: 'Typeset',  icon: '🔤', color: '#34d399' },
+      { name: 'Copy',     icon: '✍️', color: '#fb7185' },
+      { name: 'Layout',   icon: '📐', color: '#60a5fa' },
+      { name: 'DAX',      icon: '⚡', color: '#fb923c' },
+      { name: 'Audit',    icon: '🔍', color: '#2dd4bf' },
+      { name: 'Schema',   icon: '🗄', color: '#a78bfa' },
+      { name: 'Ship',     icon: '🚀', color: '#a3e635' },
+      { name: 'KPI',      icon: '📊', color: '#38bdf8' },
+      { name: 'Figma',    icon: '❖',  color: '#c084fc' },
+      { name: 'Pricing',  icon: '💶', color: '#fbbf24' },
+      { name: 'Motion',   icon: '✨', color: '#f472b6' }
+    ];
 
-/* ── COUNTERS ── */
-const co = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target;
-    const target = parseInt(el.dataset.to);
-    if (!target) return;
-    let cur = 0;
-    const step = target / 35;
-    const t = setInterval(() => {
-      cur += step;
-      if (cur >= target) { el.textContent = target + '+'; clearInterval(t); return; }
-      el.textContent = Math.ceil(cur) + '+';
-    }, 40);
-    co.unobserve(el);
-  });
-}, {threshold: 0.5});
-document.querySelectorAll('[data-to]').forEach(el => co.observe(el));
+    const agentsLayer = document.getElementById('agents-layer');
+    const agents = [];
+    let swarmEnabled = true;
+    let userMouse = { x: -999, y: -999 };
 
-/* ── SCREENSHOT GALLERY: add one line per screenshot (file in same folder) ── */
-const SHOTS=[
-  // {src:'tvh-kpi-onepager.png', title:'TVH KPI One-Pager', tag:'Tableau'},
-  // {src:'alignment-tracker.png', title:'Pricing Alignment Tracker', tag:'Tableau'},
-];
-const lb=document.getElementById('lb');
-lb.onclick=()=>lb.classList.remove('on');
-const gal=document.getElementById('gallery');
-SHOTS.forEach(x=>{
-  const d=document.createElement('div');d.className='gitem rv';
-  d.innerHTML=`<img src="${x.src}" alt="${x.title}" loading="lazy"><div class="gcap"><b>${x.title}</b><span>${x.tag}</span></div>`;
-  d.onclick=()=>{lb.querySelector('img').src=x.src;lb.classList.add('on')};
-  gal.appendChild(d);ro.observe(d);
-});
-</script>
+    /* Safe-Zone Coordinate Generator: NEVER parks idle agents on top of readable text! */
+    function pickSafeIdleTarget(agentIdx) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const mainEl = document.getElementById('main-column');
+      const mRect = mainEl ? mainEl.getBoundingClientRect() : { left: 44, right: w - 44 };
+      const inHero = window.scrollY < h * 0.55;
+
+      // In Hero on desktop/tablet: patrol the open center-right negative space under PORTFOLIO!
+      if (inHero && w >= 720) {
+        const heroText = document.getElementById('hero-text-zone');
+        const tRect = heroText ? heroText.getBoundingClientRect() : { right: w * 0.48 };
+        const safeLeft = Math.min(w - 220, Math.max(w * 0.50, tRect.right + 18));
+        const safeRight = Math.max(safeLeft + 40, w - 185);
+        return {
+          x: safeLeft + ((agentIdx * 53) % Math.max(45, safeRight - safeLeft)),
+          y: h * 0.30 + ((agentIdx * 47) % (h * 0.50))
+        };
+      }
+
+      // On widescreen scroll: patrol left and right outer margin gutters clear of text
+      const leftGutter = mRect.left - 96;
+      if (leftGutter > 24) {
+        const isLeft = agentIdx % 2 === 0;
+        const gx = isLeft
+          ? 12 + (agentIdx * 17) % Math.max(16, leftGutter)
+          : Math.min(w - 105, mRect.right + 10 + (agentIdx * 19) % Math.max(16, leftGutter));
+        return { x: gx, y: 74 + ((agentIdx * 67) % (h - 155)) };
+      }
+
+      // On narrower screens during scroll: park 2 discreet sentinels in empty top header corners
+      return {
+        x: agentIdx % 2 === 0 ? 10 : Math.max(12, w - 98),
+        y: 12 + (agentIdx % 2) * 4
+      };
+    }
+
+    (function runBootRing() {
+      const ring = document.getElementById('boot-ring');
+      const mid = document.getElementById('boot-count-mid');
+      const txt = document.getElementById('boot-status-txt');
+      const screen = document.getElementById('boot-screen');
+
+      const dots = AGENT_ROSTER.map((ag, i) => {
+        const angle = (i / 12) * Math.PI * 2 - Math.PI / 2;
+        const r = 27;
+        const d = document.createElement('span');
+        d.className = 'boot-dot';
+        d.style.color = ag.color;
+        d.style.backgroundColor = ag.color;
+        d.style.left = (34 + Math.cos(angle) * r) + 'px';
+        d.style.top = (34 + Math.sin(angle) * r) + 'px';
+        ring.appendChild(d);
+        return d;
+      });
+
+      let step = 0;
+      const iv = setInterval(() => {
+        if (step < 12) {
+          dots[step].classList.add('on');
+          step++;
+          mid.textContent = step;
+          txt.textContent = `BOOTING AGENTS ${String(step).padStart(2, '0')}/12`;
+        } else {
+          clearInterval(iv);
+          setTimeout(() => {
+            screen.classList.add('hidden');
+            spawnAgentCursors();
+            initSectionBuildObserver();
+          }, 160);
+        }
+      }, 60);
+    })();
+
+    function spawnAgentCursors() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+
+      AGENT_ROSTER.forEach((cfg, idx) => {
+        const el = document.createElement('div');
+        el.className = 'agent-cursor';
+        el.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <path d="M1.5 1.5L6.8 14.2L9.1 9.1L14.2 6.8L1.5 1.5Z" fill="${cfg.color}" stroke="#09090b" stroke-width="1.2"/>
+          </svg>
+          <span class="agent-pill" style="background:${cfg.color};">
+            <span>${cfg.icon}</span><span class="ag-label">${cfg.name}</span>
+          </span>
+        `;
+        agentsLayer.appendChild(el);
+
+        const safe = pickSafeIdleTarget(idx);
+        agents.push({
+          el,
+          labelEl: el.querySelector('.ag-label'),
+          x: cx,
+          y: cy,
+          tx: safe.x,
+          ty: safe.y,
+          speed: 0.07 + (idx % 5) * 0.012,
+          phase: idx * 0.9,
+          busyUntil: 0,
+          nextRetarget: performance.now() + 1400 + idx * 180
+        });
+      });
+
+      requestAnimationFrame(tickAgentSwarm);
+    }
+
+    window.addEventListener('mousemove', e => {
+      userMouse.x = e.clientX;
+      userMouse.y = e.clientY;
+    }, { passive: true });
+
+    function tickAgentSwarm(now) {
+      if (swarmEnabled && agents.length) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const inHero = window.scrollY < h * 0.55;
+        const nearBottom = (h + window.scrollY) >= (document.body.scrollHeight - 260);
+        const mainEl = document.getElementById('main-column');
+        const hasWideGutters = mainEl ? (mainEl.getBoundingClientRect().left - 96 > 24) : false;
+        const nest = document.getElementById('swarm-nest');
+        const nestRect = nest ? nest.getBoundingClientRect() : null;
+
+        agents.forEach((ag, i) => {
+          const isBusy = now <= ag.busyUntil;
+          const keepVisible = isBusy || inHero || nearBottom || hasWideGutters || i === 0 || i === 9;
+          ag.el.style.opacity = keepVisible ? '1' : '0';
+
+          if (!isBusy) {
+            if (nearBottom && nestRect && nestRect.top < h && nestRect.bottom > 0) {
+              const col = i % 4;
+              const row = Math.floor(i / 4);
+              ag.tx = nestRect.left + 20 + col * ((nestRect.width - 64) / 3) + Math.sin(now * 0.002 + ag.phase) * 10;
+              ag.ty = nestRect.top + 24 + row * 38 + Math.cos(now * 0.0023 + ag.phase) * 8;
+            } else if (now > ag.nextRetarget) {
+              const safe = pickSafeIdleTarget(i);
+              const jitter = (inHero || hasWideGutters) ? 24 : 3;
+              ag.tx = safe.x + (Math.random() - 0.5) * jitter;
+              ag.ty = safe.y + (Math.random() - 0.5) * jitter;
+              ag.nextRetarget = now + 2200 + Math.random() * 1800;
+            }
+          }
+
+          const dx = ag.x - userMouse.x;
+          const dy = ag.y - userMouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 105 && dist > 1) {
+            ag.tx += (dx / dist) * 16;
+            ag.ty += (dy / dist) * 16;
+          }
+
+          const driftX = Math.sin(now * 0.0016 + ag.phase) * 0.45;
+          const driftY = Math.cos(now * 0.0014 + ag.phase) * 0.45;
+          ag.x += (ag.tx - ag.x) * ag.speed + driftX;
+          ag.y += (ag.ty - ag.y) * ag.speed + driftY;
+
+          ag.el.style.transform = `translate3d(${ag.x.toFixed(1)}px, ${ag.y.toFixed(1)}px, 0)`;
+        });
+      }
+      requestAnimationFrame(tickAgentSwarm);
+    }
+
+    /* =========================================================================
+       2. LIVE FIGMA WIREFRAME CONSTRUCTION -> RETREAT TO SAFE ZONES!
+    ========================================================================= */
+    const builtSections = new Set();
+
+    function initSectionBuildObserver() {
+      document.querySelectorAll('section[id], #track').forEach(sec => {
+        if (sec.id !== 'home') {
+          sec.querySelectorAll('[data-build]').forEach(el => el.classList.add('queued'));
+        }
+      });
+
+      orchestrateSectionBuild(document.getElementById('home'));
+      builtSections.add('home');
+
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !builtSections.has(entry.target.id)) {
+            builtSections.add(entry.target.id);
+            orchestrateSectionBuild(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('section[id], #track').forEach(sec => obs.observe(sec));
+    }
+
+    function orchestrateSectionBuild(container) {
+      if (!container) return;
+      const targets = Array.from(container.querySelectorAll('[data-build]'));
+      if (!swarmEnabled) {
+        targets.forEach(el => el.classList.remove('queued', 'assembling'));
+        return;
+      }
+
+      targets.forEach((el, idx) => {
+        el.classList.add('queued');
+        const delay = idx * 95;
+        const agentIdx = idx % agents.length;
+        const ag = agents[agentIdx];
+
+        setTimeout(() => {
+          if (!swarmEnabled) {
+            el.classList.remove('queued', 'assembling');
+            return;
+          }
+          el.classList.remove('queued');
+          el.classList.add('assembling');
+
+          const rect = el.getBoundingClientRect();
+          if (ag && rect.top > -60 && rect.top < window.innerHeight + 60) {
+            ag.tx = Math.min(window.innerWidth - 110, Math.max(20, rect.right - 30));
+            ag.ty = Math.min(window.innerHeight - 50, Math.max(36, rect.top + 8));
+            ag.busyUntil = performance.now() + 410;
+          }
+
+          setTimeout(() => {
+            el.classList.remove('assembling');
+            // Immediately send agent back to reading-safe corridor after building!
+            if (ag) {
+              const safe = pickSafeIdleTarget(agentIdx);
+              ag.tx = safe.x;
+              ag.ty = safe.y;
+            }
+          }, 420);
+        }, delay);
+      });
+    }
+
+    function toggleAgentSwarm() {
+      swarmEnabled = !swarmEnabled;
+      document.getElementById('swarm-toggle-btn').classList.toggle('off', !swarmEnabled);
+      document.getElementById('agents-state-txt').textContent = swarmEnabled ? 'AGENTS ON' : 'AGENTS OFF';
+      document.getElementById('agents-count-lbl').textContent = swarmEnabled ? '12 AGENTS LIVE' : 'SWARM PAUSED';
+      agentsLayer.classList.toggle('off', !swarmEnabled);
+
+      if (!swarmEnabled) {
+        document.querySelectorAll('[data-build]').forEach(el => el.classList.remove('queued', 'assembling'));
+      } else {
+        replayCurrentSectionBuild();
+      }
+    }
+
+    function replayCurrentSectionBuild() {
+      if (!swarmEnabled) toggleAgentSwarm();
+      const secs = Array.from(document.querySelectorAll('section[id], #track'));
+      const active = secs.find(s => {
+        const r = s.getBoundingClientRect();
+        return r.top < window.innerHeight * 0.55 && r.bottom > 150;
+      }) || document.getElementById('home');
+      orchestrateSectionBuild(active);
+    }
+
+    /* =========================================================================
+       3. INLINE INTERACTIVE PROOF DRAWERS & SPOTIFY .PBIX CONTROLS
+    ========================================================================= */
+    function toggleProofDrawer(id, btn) {
+      const drawer = document.getElementById(id);
+      const open = drawer.classList.toggle('open');
+      const ico = btn.querySelector('.drawer-icon');
+      if (ico) ico.textContent = open ? '▾' : '▸';
+    }
+
+    function copySnippet(id) {
+      const txt = document.getElementById(id).textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast('FORMULA COPIED TO CLIPBOARD ✓');
+    }
+
+    function renderMiniPricingSpark() {
+      const val = parseInt(document.getElementById('mini-p-slider').value, 10);
+      document.getElementById('mini-p-lbl').textContent = (val >= 0 ? '+' : '') + val + '%';
+      const gm = (31.3 + val * 0.58).toFixed(1);
+      const diff = (gm - 30.0).toFixed(1);
+      document.getElementById('mini-gm-lbl').textContent = `GM: ${gm}% (${diff >= 0 ? '+' : ''}${diff}%)`;
+
+      const bars = Array.from({ length: 13 }, (_, i) => {
+        const h = Math.max(10, Math.min(44, Math.round(24 + Math.sin(i * 0.7 + val * 0.4) * 11 + val * 0.8)));
+        const x = i * 26 + 6;
+        const ok = h >= 20;
+        return `<rect x="${x}" y="${48 - h}" width="18" height="${h}" rx="2" fill="${ok ? '#10b981' : '#f59e0b'}" />`;
+      }).join('');
+
+      document.getElementById('mini-spark-svg').innerHTML = `
+        <svg viewBox="0 0 344 54" style="width:100%; height:auto;">
+          <line x1="0" y1="26" x2="344" y2="26" stroke="rgba(255,255,255,0.25)" stroke-dasharray="4 3" />
+          ${bars}
+        </svg>
+        <div class="f-mono" style="font-size:9.5px; color:#a1a1aa; margin-top:4px; display:flex; justify-content:space-between;">
+          <span>KPI-01 .. KPI-13 PARALLEL ENGINE SYNC: 99.4%</span>
+          <span>TARGET THRESHOLD</span>
+        </div>
+      `;
+    }
+
+    function toggleSpotifyGrid() {
+      document.getElementById('spotify-figma-grid').classList.toggle('on');
+    }
+
+    function toggleSpotifyFullscreen() {
+      document.getElementById('spotify-frame-holder').classList.toggle('fullscreen');
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('spotify-frame-holder').classList.remove('fullscreen');
+      }
+    });
+
+    /* =========================================================================
+       4. DYNAMIC SITUATION-AWARE COLOR ENGINE
+    ========================================================================= */
+    const SITUATION_PRESETS = [
+      { mode: 'auto', label: 'AUTO' },
+      { mode: 'exec', label: 'LOCKED: FLAME', color: '#ff4d1c', rgb: '255, 77, 28' },
+      { mode: 'ship', label: 'LOCKED: EMERALD', color: '#10b981', rgb: '16, 185, 129' },
+      { mode: 'price', label: 'LOCKED: AMBER', color: '#f59e0b', rgb: '245, 158, 11' },
+      { mode: 'arch', label: 'LOCKED: CYAN', color: '#38bdf8', rgb: '56, 189, 248' }
+    ];
+    let sitModeIdx = 0;
+    let activeSectionSit = { name: 'EXECUTIVE', color: '#ff4d1c', rgb: '255, 77, 28' };
+
+    function applyAccentVariables(color, rgb, labelText) {
+      document.documentElement.style.setProperty('--accent', color);
+      document.documentElement.style.setProperty('--accent-rgb', rgb);
+      document.getElementById('situation-lbl').textContent = labelText;
+
+      if (agents[0] && swarmEnabled) {
+        agents[0].labelEl.textContent = `Palette · ${color.toUpperCase()}`;
+        clearTimeout(window._palTimer);
+        window._palTimer = setTimeout(() => {
+          if (agents[0]) agents[0].labelEl.textContent = 'Palette';
+        }, 1500);
+      }
+    }
+
+    function cycleSituationMode() {
+      sitModeIdx = (sitModeIdx + 1) % SITUATION_PRESETS.length;
+      const p = SITUATION_PRESETS[sitModeIdx];
+      if (p.mode === 'auto') {
+        applyAccentVariables(activeSectionSit.color, activeSectionSit.rgb, 'AUTO: ' + activeSectionSit.name);
+        showToast('SITUATION COLORS: AUTO-ADAPT ON SCROLL');
+      } else {
+        applyAccentVariables(p.color, p.rgb, p.label);
+        showToast('SITUATION PALETTE → ' + p.label);
+      }
+    }
+
+    function toggleDayNightSurface() {
+      const cur = document.body.getAttribute('data-surface');
+      const next = cur === 'noir' ? 'daylight' : 'noir';
+      document.body.setAttribute('data-surface', next);
+      showToast(next === 'daylight' ? 'SURFACE: DAYLIGHT PAPER' : 'SURFACE: MIDNIGHT NOIR');
+    }
+
+    window.addEventListener('scroll', () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(5, (window.scrollY / maxScroll) * 100));
+      document.getElementById('left-laser-bar').style.height = pct + '%';
+
+      document.querySelectorAll('[data-situation-color]').forEach(z => {
+        const r = z.getBoundingClientRect();
+        if (r.top <= window.innerHeight * 0.46 && r.bottom >= 160) {
+          const name = z.getAttribute('data-situation-name');
+          const color = z.getAttribute('data-situation-color');
+          const rgb = z.getAttribute('data-situation-rgb');
+
+          if (activeSectionSit.name !== name) {
+            activeSectionSit = { name, color, rgb };
+            if (SITUATION_PRESETS[sitModeIdx].mode === 'auto') {
+              applyAccentVariables(color, rgb, 'AUTO: ' + name);
+            }
+          }
+
+          document.querySelectorAll('.top-nav-links a').forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + z.id);
+          });
+        }
+      });
+    }, { passive: true });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast-pill');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyEmail() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('gourangbaviskar777@gmail.com').catch(() => {});
+      }
+      showToast('COPIED GOURANGBAVISKAR777@GMAIL.COM ✓');
+    }
+  </script>
 </body>
 </html>
